@@ -14,6 +14,7 @@ import {
 } from '../utils/selectors';
 import { useDashboardData } from '../context/DashboardContext';
 import DownloadCSVButton from './DownloadCSVButton';
+import InfoTip from './InfoTip';
 import { 
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, Legend 
 } from 'recharts';
@@ -44,6 +45,8 @@ export default function RegionalMatrix() {
   const [matrixRegion, setMatrixRegion] = useState('All');
   const [matrixIndustry, setMatrixIndustry] = useState('All');
   const [showRegionalTable, setShowRegionalTable] = useState(false);
+  const [showComparator, setShowComparator] = useState(false);
+  const [showFormulaCard, setShowFormulaCard] = useState(false);
   const [compareRequest, setCompareRequest] = useState(null);
   
   const { 
@@ -105,9 +108,10 @@ export default function RegionalMatrix() {
         metadata={regionalData.metadata}
         selectedRegion={matrixRegion}
         onSelectRegion={setMatrixRegion}
-        onCompareRegion={(regionName) =>
-          setCompareRequest({ regionName, nonce: Date.now() })
-        }
+        onCompareRegion={(regionName) => {
+          setShowComparator(true);
+          setCompareRequest({ regionName, nonce: Date.now() });
+        }}
       />
 
       {/* SECTION 1: Collapsible Full Regional Summary & Purchasing Power Table */}
@@ -252,43 +256,59 @@ export default function RegionalMatrix() {
                 <thead>
                   <tr>
                     <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleSort('region_name')} onKeyDown={(e) => onKeyDown(e, 'region_name')}>
-                      <div style={{ display: 'flex', alignItems: 'center' }}>
-                        Region Name <SortIcon field="region_name" sortField={sortField} sortDirection={sortDirection} />
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        Region Name
+                        <InfoTip text="One of MBIE's 10 grouped New Zealand labour market regions." label="Explain Region Name" />
+                        <SortIcon field="region_name" sortField={sortField} sortDirection={sortDirection} />
                       </div>
                     </th>
                     <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleSort('opportunity_score')} onKeyDown={(e) => onKeyDown(e, 'opportunity_score')}>
-                      <div style={{ display: 'flex', alignItems: 'center' }}>
-                        Opportunity Score <SortIcon field="opportunity_score" sortField={sortField} sortDirection={sortDirection} />
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        Opportunity Score (0–100)
+                        <InfoTip text="Unified 0–100 score: Earnings (30) + After-Rent Cash (35) + Low Unemployment (20) + Hiring Momentum (15). 70+ High Opportunity, 50–69 Balanced, <50 Competitive." label="Explain Regional Opportunity Score" />
+                        <SortIcon field="opportunity_score" sortField={sortField} sortDirection={sortDirection} />
                       </div>
                     </th>
                     <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleSort('working_age_population')} onKeyDown={(e) => onKeyDown(e, 'working_age_population')}>
-                      <div style={{ display: 'flex', alignItems: 'center' }}>
-                        Working-Age Pop (15–64) <SortIcon field="working_age_population" sortField={sortField} sortDirection={sortDirection} />
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        Working-Age Pop (15–64)
+                        <InfoTip text="Stats NZ Census count of residents aged 15–64, representing the core working-age population." label="Explain Working-Age Population" />
+                        <SortIcon field="working_age_population" sortField={sortField} sortDirection={sortDirection} />
                       </div>
                     </th>
                     <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleSort('vacancies_per_100k')} onKeyDown={(e) => onKeyDown(e, 'vacancies_per_100k')}>
-                      <div style={{ display: 'flex', alignItems: 'center' }}>
-                        Vacancies / 100k <SortIcon field="vacancies_per_100k" sortField={sortField} sortDirection={sortDirection} />
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        Vacancies / 100k
+                        <InfoTip text="MBIE Vacancy Index divided by regional working-age population (per 100,000 residents)." label="Explain Vacancies per 100k" />
+                        <SortIcon field="vacancies_per_100k" sortField={sortField} sortDirection={sortDirection} />
                       </div>
                     </th>
                     <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleSort('median_weekly_income')} onKeyDown={(e) => onKeyDown(e, 'median_weekly_income')}>
-                      <div style={{ display: 'flex', alignItems: 'center' }}>
-                        {useTakeHomePay ? 'Net Take-Home ($/wk)' : 'Median Weekly Wage'} <SortIcon field="median_weekly_income" sortField={sortField} sortDirection={sortDirection} />
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        {useTakeHomePay ? 'Net Take-Home ($/wk)' : 'Median Weekly Wage'}
+                        <InfoTip text="Stats NZ regional median weekly wage (gross pre-tax, or net after NZ PAYE tax brackets and 1.60% ACC levy when Net mode is selected)." label="Explain Median Weekly Wage" />
+                        <SortIcon field="median_weekly_income" sortField={sortField} sortDirection={sortDirection} />
                       </div>
                     </th>
                     <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleSort('mean_weekly_rent')} onKeyDown={(e) => onKeyDown(e, 'mean_weekly_rent')}>
-                      <div style={{ display: 'flex', alignItems: 'center' }}>
-                        Mean Rent ($/wk) <SortIcon field="mean_weekly_rent" sortField={sortField} sortDirection={sortDirection} />
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        Mean Rent ($/wk)
+                        <InfoTip text="Average weekly residential rent from newly lodged MBIE Tenancy Services bonds." label="Explain Mean Weekly Rent" />
+                        <SortIcon field="mean_weekly_rent" sortField={sortField} sortDirection={sortDirection} />
                       </div>
                     </th>
                     <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleSort('net_discretionary_income')} onKeyDown={(e) => onKeyDown(e, 'net_discretionary_income')}>
-                      <div style={{ display: 'flex', alignItems: 'center' }}>
-                        {useTakeHomePay ? 'Net Cash (After Tax & Rent)' : 'Gross Cash (After Rent)'} <SortIcon field="net_discretionary_income" sortField={sortField} sortDirection={sortDirection} />
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        {useTakeHomePay ? 'Net Cash (After Tax & Rent)' : 'Gross Cash (After Rent)'}
+                        <InfoTip text="Weekly wage minus mean weekly rent—shows how much cash remains each week after housing costs." label="Explain Cash After Rent" />
+                        <SortIcon field="net_discretionary_income" sortField={sortField} sortDirection={sortDirection} />
                       </div>
                     </th>
                     <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleSort('purchasing_power_index')} onKeyDown={(e) => onKeyDown(e, 'purchasing_power_index')}>
-                      <div style={{ display: 'flex', alignItems: 'center' }}>
-                        Real Purchasing Power <SortIcon field="purchasing_power_index" sortField={sortField} sortDirection={sortDirection} />
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        Real Purchasing Power
+                        <InfoTip text="Index comparing regional after-rent cash against an $800/wk baseline: (After-Rent Cash ÷ $800) × 100." label="Explain Real Purchasing Power" />
+                        <SortIcon field="purchasing_power_index" sortField={sortField} sortDirection={sortDirection} />
                       </div>
                     </th>
                   </tr>
@@ -359,11 +379,49 @@ export default function RegionalMatrix() {
         )}
       </section>
 
-      {/* Head-to-Head City Relocation Comparator */}
-      <CityComparisonWidget
-        regions={regionalData.regions}
-        externalCompareRequest={compareRequest}
-      />
+      {/* Collapsible Head-to-Head City Relocation Comparator */}
+      <section className="glass-card section-card" style={{ marginBottom: '28px' }} aria-label="Regional Relocation Comparator Toggle">
+        <div className="card-header-flex" style={{ marginBottom: showComparator ? '18px' : 0 }}>
+          <div>
+            <h2 className="card-title">
+              <Zap size={20} className="text-gradient" aria-hidden="true" />
+              Head-to-Head Regional Relocation Comparator
+            </h2>
+            <p className="card-subtitle" style={{ marginBottom: 0 }}>
+              Compare take-home pay, rent burden, and discretionary cash between any two NZ regions side-by-side.
+            </p>
+          </div>
+          <button
+            type="button"
+            className={`nav-tab-btn ${showComparator ? 'active' : ''}`}
+            onClick={() => setShowComparator((prev) => !prev)}
+            aria-expanded={showComparator}
+            style={{ padding: '8px 14px', fontSize: '0.84rem', whiteSpace: 'nowrap' }}
+          >
+            {showComparator ? (
+              <>
+                <ChevronUp size={16} aria-hidden="true" />
+                Hide comparator
+              </>
+            ) : (
+              <>
+                <ChevronDown size={16} aria-hidden="true" />
+                Compare two regions
+              </>
+            )}
+          </button>
+        </div>
+
+        {showComparator && (
+          <div style={{ marginTop: '12px' }}>
+            <CityComparisonWidget
+              regions={regionalData.regions}
+              externalCompareRequest={compareRequest}
+              embedded
+            />
+          </div>
+        )}
+      </section>
 
       {/* SECTION 2: City x Industry Vacancy Breakdown Matrix */}
       <CityIndustryTable 
@@ -373,20 +431,49 @@ export default function RegionalMatrix() {
         setMatrixRegion={setMatrixRegion}
         matrixIndustry={matrixIndustry}
         setMatrixIndustry={setMatrixIndustry}
+        selectedCityFilter={selectedCityFilter}
+        setSelectedCityFilter={setSelectedCityFilter}
         matrixSortField={matrixSortField}
         matrixSortDirection={matrixSortDirection}
         handleMatrixSort={handleMatrixSort}
         onMatrixKeyDown={onMatrixKeyDown}
       />
 
-      {/* Opportunity Score & Rent Methodology Card with Volume Weighting Explanation */}
+      {/* Collapsible Opportunity Score & Rent Methodology Card */}
       <section className="glass-card section-card col-12" style={{ marginTop: '28px' }} aria-labelledby="opportunity-formula-title">
-        <h3 id="opportunity-formula-title" className="card-title" style={{ marginBottom: '16px', color: 'var(--text-main)' }}>
-          <Calculator size={22} className="text-gradient" aria-hidden="true" />
-          Opportunity Score Calibration & Real Purchasing Power Methodology
-        </h3>
+        <div className="card-header-flex" style={{ marginBottom: showFormulaCard ? '16px' : 0 }}>
+          <div>
+            <h3 id="opportunity-formula-title" className="card-title" style={{ color: 'var(--text-main)' }}>
+              <Calculator size={20} className="text-gradient" aria-hidden="true" />
+              How Regional &amp; Industry Scores Are Calculated
+            </h3>
+            <p className="card-subtitle" style={{ marginBottom: 0 }}>
+              Transparent formulas for our unified 0–100 Opportunity Score and rent-adjusted Purchasing Power.
+            </p>
+          </div>
+          <button
+            type="button"
+            className={`nav-tab-btn ${showFormulaCard ? 'active' : ''}`}
+            onClick={() => setShowFormulaCard((prev) => !prev)}
+            aria-expanded={showFormulaCard}
+            style={{ padding: '8px 14px', fontSize: '0.84rem', whiteSpace: 'nowrap' }}
+          >
+            {showFormulaCard ? (
+              <>
+                <ChevronUp size={16} aria-hidden="true" />
+                Hide methodology
+              </>
+            ) : (
+              <>
+                <ChevronDown size={16} aria-hidden="true" />
+                View formulas
+              </>
+            )}
+          </button>
+        </div>
 
-        <div className="section-grid" style={{ marginBottom: 0 }}>
+        {showFormulaCard && (
+        <div className="section-grid" style={{ marginBottom: 0, marginTop: '14px' }}>
           <div className="col-6">
             <h4 style={{ fontSize: '1rem', fontWeight: '700', color: 'var(--text-main)', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Home size={16} color="#059669" aria-hidden="true" />
@@ -396,23 +483,24 @@ export default function RegionalMatrix() {
               Net Discretionary = Median Weekly Wage - Mean Rent ($/wk)
             </div>
             <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: '1.5' }}>
-              High wages in Wellington ($1,496/wk) or Auckland ($1,438/wk) are offset by high rents ($553 – $618/wk). Canterbury ($1,343/wk wage, $519 rent) offers higher net disposable income relative to cost of living.
+              Wellington ($1,496/wk wage, $553 rent) leads in net cash ($943/wk), while Canterbury ($1,343/wk wage, $519 rent) balances strong cash retention ($824/wk) with low unemployment (4.7%).
             </p>
           </div>
 
           <div className="col-6">
             <h4 style={{ fontSize: '1rem', fontWeight: '700', color: 'var(--text-main)', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <UserCheck size={16} color="#4f46e5" aria-hidden="true" />
-              2. Market-Volume Weighted Opportunity Score:
+              2. Unified 0–100 Opportunity Score:
             </h4>
             <div className="tabular-nums" style={{ fontFamily: 'monospace', fontSize: '0.85rem', color: 'var(--primary)', background: 'var(--table-header-bg)', padding: '8px 12px', borderRadius: '6px', marginBottom: '8px' }}>
-              Opp Score = (Vacancy Index × Regional Industry Share Weight) × (Wage / $1,200)
+              Regional (0–100) = Earnings (30) + After-Rent Cash (35) + Low Unemployment (20) + Hiring Momentum (15)
             </div>
             <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: '1.5' }}>
-              <strong>Why Market Weighting Matters:</strong> MBIE Job Vacancy indices track growth relative to 2007 baselines. Without regional market concentration weights, small regional growth spikes could falsely overstate opportunities. By weighting each region's actual share of national industry hiring (e.g. Auckland 60% of IT, Wellington 25% of IT, Waikato 22% of Primary Agriculture), Opportunity Scores accurately reflect true hiring volume and career depth.
+              Every Opportunity Score across Regions, Sectors, and Occupations is calibrated to a single <strong>0–100 scale</strong> (70+ High Opportunity, 50–69 Balanced Market, &lt;50 Competitive) so scores are comparable across every tab without small-region distortion.
             </p>
           </div>
         </div>
+        )}
       </section>
     </div>
   );

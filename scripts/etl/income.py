@@ -23,7 +23,7 @@ from scripts.etl.calculators import (
     calculate_vacancies_per_100k,
     calculate_net_discretionary_income,
     calculate_purchasing_power_index,
-    calculate_opportunity_score
+    calculate_regional_opportunity_score
 )
 
 logger = logging.getLogger(__name__)
@@ -315,15 +315,48 @@ def process_regional_income() -> Dict[str, Any]:
         "Otago/Southland": "South Island"
     }
 
+    hlfs_regional_file = os.path.join(CONFIG_DIR, "regional_hlfs_unemployment.json")
+    hlfs_regional = {}
+    hlfs_source = "Stats NZ Household Labour Force Survey (September 2026 Quarter)"
+    if os.path.exists(hlfs_regional_file):
+        with open(hlfs_regional_file, 'r', encoding='utf-8') as f:
+            hlfs_cfg = json.load(f)
+            hlfs_regional = hlfs_cfg.get("regions", {})
+            hlfs_source = hlfs_cfg.get("metadata", {}).get("source", hlfs_source)
+
     for reg_name in all_nz_regions:
         reg_row = df_q_totals[df_q_totals['KEYBB'] == reg_name]
         vacancy_idx = sanitize_val(reg_row['AVI_SUM'].values[0], None) if len(reg_row) > 0 else None
-        
+
+        # Derive actual top 3 hiring industries per region from MBIE quarterly data (excluding 'Other', occupations, and skill tiers)
+        valid_industries = [
+            'Business services', 'Construction', 'Education', 'Health care',
+            'Hospitality', 'IT', 'Manufacturing', 'Primary', 'Sales'
+        ]
+        reg_ind_rows = df_q[
+            (df_q['KEYA'] == reg_name) &
+            (df_q['ACTUAL_DATE'] == latest_q_date) &
+            (df_q['KEYBB'].isin(valid_industries))
+        ].copy()
+        if not reg_ind_rows.empty:
+            reg_ind_rows['AVI_NUM'] = pd.to_numeric(reg_ind_rows['AVI_SUM'], errors='coerce')
+            top_industries = (
+                reg_ind_rows.dropna(subset=['AVI_NUM'])
+                .sort_values(by='AVI_NUM', ascending=False)['KEYBB']
+                .head(3)
+                .tolist()
+            )
+        else:
+            top_industries = ["IT", "Health care", "Business services"]
+
         med_weekly = mbie_income_map.get(reg_name, None)
         mean_rent = rent_map.get(reg_name, None)
         pop_info = population_map.get(reg_name, {})
         work_pop = pop_info.get("working_age", None)
         tot_pop = pop_info.get("total", None)
+        reg_unemp_info = hlfs_regional.get(reg_name, {})
+        reg_unemp = reg_unemp_info.get("unemployment_rate", None)
+        reg_unemp_note = reg_unemp_info.get("note", None)
         
         has_data = (vacancy_idx is not None) and (med_weekly is not None) and (work_pop is not None)
         
@@ -331,9 +364,10 @@ def process_regional_income() -> Dict[str, Any]:
             ann_income = calculate_annualized_income(med_weekly)
             hr_income = calculate_hourly_wage(med_weekly)
             vacancies_100k = calculate_vacancies_per_100k(vacancy_idx, work_pop)
-            opp_score = calculate_opportunity_score(vacancy_idx, med_weekly, working_age_population=work_pop)
             net_discretionary = calculate_net_discretionary_income(med_weekly, mean_rent)
             purchasing_power_idx = calculate_purchasing_power_index(net_discretionary)
+            opp_score = calculate_regional_opportunity_score(med_weekly, net_discretionary, reg_unemp, vacancy_idx)
+            rent_ratio_pct = round((mean_rent / med_weekly) * 100.0, 1) if (mean_rent and med_weekly) else None
         else:
             ann_income = None
             hr_income = None
@@ -341,8 +375,9 @@ def process_regional_income() -> Dict[str, Any]:
             opp_score = None
             net_discretionary = None
             purchasing_power_idx = None
+            rent_ratio_pct = None
 
-        regional_summary.append({
+        reg_record = {
             "region_name": reg_name,
             "island": island_map.get(reg_name, "New Zealand"),
             "cities_included": CITY_REGION_MAPPING.get(reg_name, []),
@@ -354,16 +389,21 @@ def process_regional_income() -> Dict[str, Any]:
             "median_weekly_income": med_weekly,
             "mean_weekly_rent": mean_rent,
             "net_discretionary_income": net_discretionary,
+            "rent_to_income_pct": rent_ratio_pct,
+            "unemployment_rate": reg_unemp,
             "purchasing_power_index": purchasing_power_idx,
             "annualized_income": ann_income,
             "hourly_income": hr_income,
             "opportunity_score": opp_score,
-            "top_key_industries": ["IT", "Healthcare", "Business Services"] if reg_name in ['Auckland', 'Wellington'] else ["Construction", "Primary Industry", "Manufacturing"],
+            "top_key_industries": top_industries,
             "data_source_vacancy": "MBIE Jobs Online Quarterly Release (March 2026)",
             "data_source_income": f"Stats NZ Household Income Census ({latest_year})",
             "data_source_rent": "Stats NZ / MBIE Tenancy Services Mean Weekly Rent (2026)",
             "data_source_population": "Stats NZ Census Working-Age Population (Ages 15-64)"
-        })
+        }
+        if reg_unemp_note:
+            reg_record["unemployment_note"] = reg_unemp_note
+        regional_summary.append(reg_record)
         
     national_weekly = raw_regional_incomes.get("Total Regions", 1380.0)
     output_data = {
@@ -372,6 +412,7 @@ def process_regional_income() -> Dict[str, Any]:
             "source_income": f"Stats NZ Income Census ({latest_year})",
             "source_rent": "Stats NZ Mean Weekly Rent (2026)",
             "source_population": "Stats NZ Census Working-Age Population (Ages 15-64)",
+            "source_unemployment": hlfs_source,
             "income_year": int(latest_year),
             "national_median_weekly": national_weekly,
             "national_median_hourly": calculate_hourly_wage(national_weekly),

@@ -55,6 +55,90 @@
       "market_outlook": "Strong Infrastructure Demand",
       "inz_visa_status": "\ud83d\udfe2 INZ Green List Tier 1 / Tier 2",
       "nz_relocation_advice": "Christchurch/Canterbury and regional South Island have massive ongoing civil infrastructure rebuild & renewable energy projects."
+    },
+    {
+      "id": "education",
+      "label": "Education & Training",
+      "top_regions": [
+        "Auckland",
+        "Canterbury",
+        "Wellington",
+        "Waikato"
+      ],
+      "median_salary": "$71,760 / yr ($1,380/wk \u2022 $34.50/hr)",
+      "market_outlook": "Steady National Demand",
+      "inz_visa_status": "\ud83d\udfe2 INZ Green List Tier 1 (Primary & Secondary Teachers)",
+      "nz_relocation_advice": "Strong demand for registered primary, secondary (STEM), and early childhood teachers across Auckland, Canterbury, and Waikato."
+    },
+    {
+      "id": "manufacturing_logistics",
+      "label": "Manufacturing, Supply Chain & Logistics",
+      "top_regions": [
+        "Auckland",
+        "Waikato",
+        "Canterbury",
+        "Bay of Plenty"
+      ],
+      "median_salary": "$65,000 / yr ($1,250/wk \u2022 $31.25/hr)",
+      "market_outlook": "Steady Replacement Demand",
+      "inz_visa_status": "\ud83d\udfe3 Sector Agreements / Accredited Employer Work Visa",
+      "nz_relocation_advice": "South Auckland, Hamilton/Waikato, Tauranga, and Christchurch serve as New Zealand's core industrial and freight hubs."
+    },
+    {
+      "id": "primary_agriculture",
+      "label": "Primary Industries, Dairy & Agribusiness",
+      "top_regions": [
+        "Waikato",
+        "Canterbury",
+        "Otago/Southland",
+        "Manawatu-Whanganui/Taranaki"
+      ],
+      "median_salary": "$61,360 / yr ($1,180/wk \u2022 $29.50/hr)",
+      "market_outlook": "High Regional Volume",
+      "inz_visa_status": "\ud83d\udfe1 INZ Green List Tier 2 (Dairy Farm Managers)",
+      "nz_relocation_advice": "Waikato, Canterbury, and Southland offer lower living costs and strong demand for dairy, horticulture, and agri-tech roles."
+    },
+    {
+      "id": "sales_retail",
+      "label": "Sales, Retail & Account Management",
+      "top_regions": [
+        "Auckland",
+        "Wellington",
+        "Canterbury",
+        "Bay of Plenty"
+      ],
+      "median_salary": "$58,240 / yr ($1,120/wk \u2022 $28.00/hr)",
+      "market_outlook": "Accessible Entry & B2B Growth",
+      "inz_visa_status": "Standard Skilled Pathway",
+      "nz_relocation_advice": "B2B commercial sales and account management roles concentrate in Auckland and Wellington, while retail spans all major centres."
+    },
+    {
+      "id": "hospitality_tourism",
+      "label": "Hospitality, Tourism & Culinary",
+      "top_regions": [
+        "Otago/Southland",
+        "Auckland",
+        "Wellington",
+        "Bay of Plenty"
+      ],
+      "market_outlook": "Seasonal & Tourism Recovery",
+      "median_salary": "$54,600 / yr ($1,050/wk \u2022 $26.25/hr)",
+      "inz_visa_status": "Standard Skilled / Seasonal Pathway",
+      "nz_relocation_advice": "Queenstown/Otago, Auckland, and Rotorua/BOP drive tourism and hospitality hiring, with strong seasonal peaks."
+    },
+    {
+      "id": "other_services",
+      "label": "Public Administration, Transport & Other Services",
+      "top_regions": [
+        "Wellington",
+        "Auckland",
+        "Canterbury",
+        "Waikato"
+      ],
+      "median_salary": "$65,000 / yr ($1,250/wk \u2022 $31.25/hr)",
+      "market_outlook": "Consistent Essential Services",
+      "inz_visa_status": "\ud83d\udfe3 Transport Sector Agreement (Bus/Truck Drivers)",
+      "nz_relocation_advice": "Wellington leads in public administration and government services, while transport roles span all regional freight corridors."
     }
   ],
   "career_level_guidance": {

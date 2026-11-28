@@ -21,6 +21,12 @@ const SECTOR_TO_PATHFINDER = {
   'Business services': 'business_services',
   'Health care': 'healthcare',
   'Construction': 'construction_engineering',
+  'Education': 'education',
+  'Manufacturing': 'manufacturing_logistics',
+  'Primary': 'primary_agriculture',
+  'Sales': 'sales_retail',
+  'Hospitality': 'hospitality_tourism',
+  'Other': 'other_services',
 };
 
 function getQuadrantColor(quadrant = '') {
@@ -111,7 +117,7 @@ export default function IndustryQuadrantChart({
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
         gap: '20px',
         alignItems: 'stretch',
         marginBottom: '16px',
@@ -154,9 +160,9 @@ export default function IndustryQuadrantChart({
             aria-hidden="true"
             style={{
               position: 'absolute',
-              top: '6px',
-              left: '58px',
-              fontSize: '0.7rem',
+              top: '8px',
+              left: '64px',
+              fontSize: '0.68rem',
               fontWeight: '700',
               color: '#818cf8',
               opacity: 0.85,
@@ -170,9 +176,9 @@ export default function IndustryQuadrantChart({
             aria-hidden="true"
             style={{
               position: 'absolute',
-              top: '6px',
+              top: '8px',
               right: '16px',
-              fontSize: '0.7rem',
+              fontSize: '0.68rem',
               fontWeight: '800',
               color: '#f59e0b',
               opacity: 0.9,
@@ -186,9 +192,9 @@ export default function IndustryQuadrantChart({
             aria-hidden="true"
             style={{
               position: 'absolute',
-              bottom: '42px',
-              left: '58px',
-              fontSize: '0.7rem',
+              bottom: '56px',
+              left: '64px',
+              fontSize: '0.68rem',
               fontWeight: '700',
               color: '#38bdf8',
               opacity: 0.85,
@@ -202,9 +208,9 @@ export default function IndustryQuadrantChart({
             aria-hidden="true"
             style={{
               position: 'absolute',
-              bottom: '42px',
+              bottom: '56px',
               right: '16px',
-              fontSize: '0.7rem',
+              fontSize: '0.68rem',
               fontWeight: '700',
               color: '#10b981',
               opacity: 0.85,
@@ -248,6 +254,7 @@ export default function IndustryQuadrantChart({
               <Tooltip content={<QuadrantTooltip />} cursor={{ strokeDasharray: '3 3' }} />
               <Scatter
                 data={chartPoints}
+                isAnimationActive={false}
                 onClick={(point) => {
                   if (point?.industry && onSelectIndustry) {
                     onSelectIndustry(point.industry);
@@ -259,8 +266,15 @@ export default function IndustryQuadrantChart({
                   dataKey="industry"
                   position="top"
                   offset={8}
+                  fill="var(--text-main)"
+                  stroke="var(--bg-dark)"
+                  strokeWidth={3}
                   style={{
                     fill: 'var(--text-main)',
+                    stroke: 'var(--bg-dark)',
+                    strokeWidth: '3px',
+                    strokeLinejoin: 'round',
+                    paintOrder: 'stroke',
                     fontSize: '10.5px',
                     fontWeight: '700',
                     pointerEvents: 'none',

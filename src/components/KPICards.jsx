@@ -1,12 +1,15 @@
 import React, { useMemo } from 'react';
 import { TrendingUp, DollarSign, Database, UserX, ShieldAlert, BarChart2, ArrowUpRight, ArrowDownRight } from 'lucide-react';
+import InfoTip from './InfoTip';
 
 export default function KPICards({ monthlyData, regionalData, onOpenModal }) {
   const latestIndex = monthlyData?.totals?.[monthlyData.totals.length - 1] || 101.8;
   const latestChange = monthlyData?.annual_change?.[monthlyData.annual_change.length - 1] || 13.5;
-  
+  const vacancyVintage = monthlyData?.metadata?.last_updated || 'June 2026';
+
   const nationalWeekly = regionalData?.metadata?.national_median_weekly || 1380;
   const nationalHourly = regionalData?.metadata?.national_median_hourly || (nationalWeekly / 40.0).toFixed(2);
+  const incomeYear = regionalData?.metadata?.income_year || 2025;
 
   const hlfs = monthlyData?.metadata?.hlfs_labor_metrics || {
     quarter: "Sept-26",
@@ -22,9 +25,10 @@ export default function KPICards({ monthlyData, regionalData, onOpenModal }) {
     {
       metricId: "vacancy",
       title: "NZ Vacancy Index",
+      infoText: `Base May 2007 = 100. An index of ${latestIndex} means online job ads are ${(latestIndex - 100).toFixed(1)}% ${latestIndex >= 100 ? 'above' : 'below'} the May 2007 baseline.`,
       value: `${latestIndex}`,
       subtitle: `${latestChange > 0 ? '+' : ''}${latestChange}% YoY Growth`,
-      source: "MBIE Jobs Online Monthly Series",
+      source: `MBIE Jobs Online (${vacancyVintage})`,
       icon: TrendingUp,
       iconBg: "rgba(99, 102, 241, 0.15)",
       iconColor: "#4f46e5",
@@ -33,9 +37,10 @@ export default function KPICards({ monthlyData, regionalData, onOpenModal }) {
     {
       metricId: "income",
       title: "NZ Median Income",
+      infoText: "Official Stats NZ midpoint weekly gross wage & salary before tax (50% of wage earners earn more, 50% earn less).",
       value: `$${nationalWeekly.toLocaleString()} / wk`,
       subtitle: `$${nationalHourly}/hr ($${(nationalWeekly * 52).toLocaleString()}/yr)`,
-      source: "Stats NZ Household Income Census",
+      source: `Stats NZ Income Census (${incomeYear})`,
       icon: DollarSign,
       iconBg: "rgba(5, 150, 105, 0.15)",
       iconColor: "#059669",
@@ -44,6 +49,7 @@ export default function KPICards({ monthlyData, regionalData, onOpenModal }) {
     {
       metricId: "unemployment",
       title: "Unemployment Rate",
+      infoText: "Percentage of the active labour force without a paid job who are available and actively seeking work.",
       value: `${hlfs.unemployment_rate.total}%`,
       subtitle: `Men: ${hlfs.unemployment_rate.men}% • Women: ${hlfs.unemployment_rate.women}%`,
       source: `Stats NZ HLFS (${quarterLabel} Quarter)`,
@@ -55,6 +61,7 @@ export default function KPICards({ monthlyData, regionalData, onOpenModal }) {
     {
       metricId: "underutilisation",
       title: "Underutilisation Rate",
+      infoText: "Broader job-slack measure: combines unemployed workers plus part-time workers who want and are available for more hours.",
       value: `${hlfs.underutilisation_rate.total}%`,
       subtitle: `Men: ${hlfs.underutilisation_rate.men}% • Women: ${hlfs.underutilisation_rate.women}%`,
       source: `Stats NZ HLFS (${quarterLabel} Quarter)`,
@@ -63,7 +70,7 @@ export default function KPICards({ monthlyData, regionalData, onOpenModal }) {
       iconColor: "#d97706",
       isPositive: false
     }
-  ], [latestIndex, latestChange, nationalWeekly, nationalHourly, hlfs]);
+  ], [latestIndex, latestChange, vacancyVintage, nationalWeekly, nationalHourly, incomeYear, hlfs, quarterLabel]);
 
   return (
     <div className="kpi-grid" aria-label="Key Performance Indicators">
@@ -87,9 +94,12 @@ export default function KPICards({ monthlyData, regionalData, onOpenModal }) {
             title={`Click to view historical trend chart for ${card.title}`}
           >
             <div>
-              <div className="kpi-header">
-                <span className="kpi-title">{card.title}</span>
-                <div className="kpi-icon" style={{ background: card.iconBg, color: card.iconColor }} aria-hidden="true">
+              <div className="kpi-header" style={{ gap: '10px' }}>
+                <span className="kpi-title" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', flexWrap: 'wrap', minWidth: 0 }}>
+                  <span>{card.title}</span>
+                  {card.infoText && <InfoTip text={card.infoText} label={`Explain ${card.title}`} />}
+                </span>
+                <div className="kpi-icon" style={{ background: card.iconBg, color: card.iconColor, flexShrink: 0 }} aria-hidden="true">
                   <Icon size={20} />
                 </div>
               </div>

@@ -1,10 +1,11 @@
 import PropTypes from 'prop-types';
 import React, { useState, useMemo } from 'react';
-import { Briefcase, AlertCircle, Info, MapPin, X, ChevronDown, ChevronUp } from 'lucide-react';
+import { Briefcase, AlertCircle, MapPin, X, ChevronDown, ChevronUp } from 'lucide-react';
 import { SortIcon } from '../hooks/useTableSort';
 import { useDashboardData } from '../context/DashboardContext';
 import { selectJobVolumeEstimates, selectLevelIndustryBenchmarks, getOpportunityBadge } from '../utils/selectors';
 import DownloadCSVButton from './DownloadCSVButton';
+import InfoTip from './InfoTip';
 
 const DEFAULT_VISIBLE_ROWS = 10;
 
@@ -15,6 +16,8 @@ export default function CityIndustryTable({
   setMatrixRegion,
   matrixIndustry,
   setMatrixIndustry,
+  selectedCityFilter = '',
+  setSelectedCityFilter,
   matrixSortField,
   matrixSortDirection,
   handleMatrixSort,
@@ -71,6 +74,22 @@ export default function CityIndustryTable({
           </div>
 
           <div className="filter-group">
+            {setSelectedCityFilter && (
+              <div>
+                <label htmlFor="matrix-city-search" className="navbar-subtitle" style={{ display: 'block', marginBottom: '4px' }}>Search City:</label>
+                <input
+                  id="matrix-city-search"
+                  type="text"
+                  placeholder="e.g. Hamilton, Dunedin…"
+                  className="select-control"
+                  style={{ width: '100%', maxWidth: '190px' }}
+                  value={selectedCityFilter}
+                  onChange={(e) => setSelectedCityFilter(e.target.value)}
+                  aria-label="Filter matrix by NZ city name"
+                />
+              </div>
+            )}
+
             <div>
               <label htmlFor="matrix-region-select" className="navbar-subtitle" style={{ display: 'block', marginBottom: '4px' }}>Region:</label>
               <select 
@@ -138,47 +157,64 @@ export default function CityIndustryTable({
               <thead>
                 <tr>
                   <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleMatrixSort('region_name')} onKeyDown={(e) => onMatrixKeyDown(e, 'region_name')}>
-                    <div style={{ display: 'flex', alignItems: 'center' }}>
-                      Region / City <SortIcon field="region_name" sortField={matrixSortField} sortDirection={matrixSortDirection} />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      Region / Cities
+                      <InfoTip text="MBIE labour market region and the major urban centres grouped within it." label="Explain Region / Cities" />
+                      <SortIcon field="region_name" sortField={matrixSortField} sortDirection={matrixSortDirection} />
                     </div>
                   </th>
-                  <th scope="col">Cities Included</th>
                   <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleMatrixSort('industry')} onKeyDown={(e) => onMatrixKeyDown(e, 'industry')}>
-                    <div style={{ display: 'flex', alignItems: 'center' }}>
-                      Industry Sector <SortIcon field="industry" sortField={matrixSortField} sortDirection={matrixSortDirection} />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      Industry Sector
+                      <InfoTip text="Broad ANZSIC industry sector tracked by MBIE Jobs Online." label="Explain Industry Sector" />
+                      <SortIcon field="industry" sortField={matrixSortField} sortDirection={matrixSortDirection} />
                     </div>
                   </th>
                   <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleMatrixSort('opportunity_score')} onKeyDown={(e) => onMatrixKeyDown(e, 'opportunity_score')}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                      Opportunity Score 
-                      <Info size={14} color="var(--text-muted)" aria-label="Calculated as: (Vacancy Index × Regional Industry Share) × (Wage / $1,200) / Competition Index" title="Calculated as: (Vacancy Index × Regional Industry Share) × (Wage / $1,200) / Competition Index" />
+                      Opportunity Score (0–100)
+                      <InfoTip
+                        label="How Opportunity Score is calculated"
+                        text="Unified 0–100 score combining pay benchmark (40 pts), YoY hiring growth (35 pts), and regional industry share × demand adjusted for seniority competition (25 pts). 70+ High Opportunity, 50–69 Balanced, <50 Competitive."
+                      />
                       <SortIcon field="opportunity_score" sortField={matrixSortField} sortDirection={matrixSortDirection} />
                     </div>
                   </th>
                   <th scope="col">
                     <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                      Estimated Annual Openings
-                      <Info size={14} color="var(--text-muted)" aria-label="Extrapolated from Stats NZ Industry Size × LEED Turnover Rate × Regional Share × Seniority Curve" title="Extrapolated from Stats NZ Industry Size × LEED Turnover Rate × Regional Share × Seniority Curve" />
+                      Est. Annual Openings
+                      <InfoTip
+                        label="How Annual Openings are estimated"
+                        text="Extrapolated from Stats NZ Industry Workforce Size × LEED Annual Turnover Rate × Regional Share × Seniority Distribution."
+                      />
                     </div>
                   </th>
                   <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleMatrixSort('current_vacancy_index')} onKeyDown={(e) => onMatrixKeyDown(e, 'current_vacancy_index')}>
-                    <div style={{ display: 'flex', alignItems: 'center' }}>
-                      MBIE Vacancy Index <SortIcon field="current_vacancy_index" sortField={matrixSortField} sortDirection={matrixSortDirection} />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      MBIE Vacancy Index
+                      <InfoTip text="Online job ad volume relative to the May 2007 baseline (= 100). Values above 100 indicate higher posting volume than May 2007." label="Explain MBIE Vacancy Index" />
+                      <SortIcon field="current_vacancy_index" sortField={matrixSortField} sortDirection={matrixSortDirection} />
                     </div>
                   </th>
                   <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleMatrixSort('yoy_growth_percent')} onKeyDown={(e) => onMatrixKeyDown(e, 'yoy_growth_percent')}>
-                    <div style={{ display: 'flex', alignItems: 'center' }}>
-                      YoY Vacancy Growth (%) <SortIcon field="yoy_growth_percent" sortField={matrixSortField} sortDirection={matrixSortDirection} />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      YoY Vacancy Growth (%)
+                      <InfoTip text="Percentage change in online job postings compared to the same quarter one year earlier." label="Explain YoY Vacancy Growth" />
+                      <SortIcon field="yoy_growth_percent" sortField={matrixSortField} sortDirection={matrixSortDirection} />
                     </div>
                   </th>
                   <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleMatrixSort('hourly_income')} onKeyDown={(e) => onMatrixKeyDown(e, 'hourly_income')}>
-                    <div style={{ display: 'flex', alignItems: 'center' }}>
-                      Hourly Wage (40 hr/wk) <SortIcon field="hourly_income" sortField={matrixSortField} sortDirection={matrixSortDirection} />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      Hourly Wage (40 hr/wk)
+                      <InfoTip text="Estimated hourly pay range for the selected seniority level based on Stats NZ, Hays, and Absolute IT benchmarks." label="Explain Hourly Wage" />
+                      <SortIcon field="hourly_income" sortField={matrixSortField} sortDirection={matrixSortDirection} />
                     </div>
                   </th>
                   <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleMatrixSort('median_weekly_income')} onKeyDown={(e) => onMatrixKeyDown(e, 'median_weekly_income')}>
-                    <div style={{ display: 'flex', alignItems: 'center' }}>
-                      Median Weekly Wage <SortIcon field="median_weekly_income" sortField={matrixSortField} sortDirection={matrixSortDirection} />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      Median Weekly Wage
+                      <InfoTip text="Estimated median weekly gross earnings before tax for this sector and seniority level." label="Explain Median Weekly Wage" />
+                      <SortIcon field="median_weekly_income" sortField={matrixSortField} sortDirection={matrixSortDirection} />
                     </div>
                   </th>
                 </tr>
@@ -192,12 +228,14 @@ export default function CityIndustryTable({
                   <tr key={`${row.region_name}-${row.industry}`}>
                     <td style={{ fontWeight: '700', color: 'var(--text-main)' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <MapPin size={16} color="#4f46e5" aria-hidden="true" />
-                        {row.region_name}
+                        <MapPin size={16} color="#4f46e5" aria-hidden="true" style={{ flexShrink: 0 }} />
+                        <span>{row.region_name}</span>
                       </div>
-                    </td>
-                    <td style={{ fontSize: '0.8rem', color: 'var(--text-muted)', maxWidth: '220px' }}>
-                      {row.cities_included ? row.cities_included.join(', ') : 'Regional center'}
+                      {row.cities_included?.length > 0 && (
+                        <div style={{ fontSize: '0.72rem', fontWeight: '500', color: 'var(--text-muted)', marginTop: '3px', paddingLeft: '24px' }}>
+                          {row.cities_included.join(', ')}
+                        </div>
+                      )}
                     </td>
                     <td style={{ fontWeight: '600' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -315,6 +353,8 @@ CityIndustryTable.propTypes = {
   setMatrixRegion: PropTypes.func,
   matrixIndustry: PropTypes.string,
   setMatrixIndustry: PropTypes.func,
+  selectedCityFilter: PropTypes.string,
+  setSelectedCityFilter: PropTypes.func,
   matrixSortField: PropTypes.string,
   matrixSortDirection: PropTypes.oneOf(['asc', 'desc', 'none']),
   handleMatrixSort: PropTypes.func,

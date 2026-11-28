@@ -110,7 +110,12 @@ export function computeNationalSummary(regions, activeMetricId = 'vacancies_per_
 
   const totalWorkingAgePop = list.reduce((sum, r) => sum + (Number(r.working_age_population) || 0), 0);
   const avgVacanciesPer100k =
-    list.reduce((sum, r) => sum + (Number(r.vacancies_per_100k) || 0), 0) / list.length;
+    totalWorkingAgePop > 0
+      ? list.reduce(
+          (sum, r) => sum + (Number(r.vacancies_per_100k) || 0) * (Number(r.working_age_population) || 0),
+          0
+        ) / totalWorkingAgePop
+      : list.reduce((sum, r) => sum + (Number(r.vacancies_per_100k) || 0), 0) / list.length;
 
   const populationWeightedIncome =
     totalWorkingAgePop > 0

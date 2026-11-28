@@ -9,6 +9,7 @@ import { useDashboardData } from '../context/DashboardContext';
 import DownloadCSVButton from './DownloadCSVButton';
 import HistoricalChartModal from './HistoricalChartModal';
 import IndustryQuadrantChart from './IndustryQuadrantChart';
+import InfoTip from './InfoTip';
 import { 
   Briefcase, TrendingUp, Award, DollarSign, Search, Filter, AlertCircle, Database, CheckCircle, ShieldCheck, Bookmark, BarChart2, ChevronDown, ChevronUp 
 } from 'lucide-react';
@@ -195,37 +196,59 @@ export default function IndustryQuadrant() {
             <thead>
               <tr>
                 <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleMatrixSort('industry')} onKeyDown={(e) => onMatrixKeyDown(e, 'industry')}>
-                  <div style={{ display: 'flex', alignItems: 'center' }}>
-                    Industry Sector <SortIcon field="industry" sortField={matrixSortField} sortDirection={matrixSortDirection} />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    Industry Sector
+                    <InfoTip text="Major New Zealand ANZSIC industry sector tracked in MBIE Jobs Online." label="Explain Industry Sector" />
+                    <SortIcon field="industry" sortField={matrixSortField} sortDirection={matrixSortDirection} />
                   </div>
                 </th>
                 <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleMatrixSort('opportunity_score')} onKeyDown={(e) => onMatrixKeyDown(e, 'opportunity_score')}>
-                  <div style={{ display: 'flex', alignItems: 'center' }}>
-                    Opportunity Score <SortIcon field="opportunity_score" sortField={matrixSortField} sortDirection={matrixSortDirection} />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    Opportunity Score (0–100)
+                    <InfoTip text="Unified 0–100 score: Pay Benchmark (40 pts) + YoY Hiring Growth (35 pts) + Vacancy Demand (25 pts)." label="Explain Sector Opportunity Score" />
+                    <SortIcon field="opportunity_score" sortField={matrixSortField} sortDirection={matrixSortDirection} />
                   </div>
                 </th>
                 <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleMatrixSort('current_vacancy_index')} onKeyDown={(e) => onMatrixKeyDown(e, 'current_vacancy_index')}>
-                  <div style={{ display: 'flex', alignItems: 'center' }}>
-                    MBIE Vacancy Index <SortIcon field="current_vacancy_index" sortField={matrixSortField} sortDirection={matrixSortDirection} />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    MBIE Vacancy Index
+                    <InfoTip text="Online job ad volume relative to May 2007 = 100." label="Explain MBIE Vacancy Index" />
+                    <SortIcon field="current_vacancy_index" sortField={matrixSortField} sortDirection={matrixSortDirection} />
                   </div>
                 </th>
                 <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleMatrixSort('yoy_growth_percent')} onKeyDown={(e) => onMatrixKeyDown(e, 'yoy_growth_percent')}>
-                  <div style={{ display: 'flex', alignItems: 'center' }}>
-                    YoY Growth (%) <SortIcon field="yoy_growth_percent" sortField={matrixSortField} sortDirection={matrixSortDirection} />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    YoY Growth (%)
+                    <InfoTip text="Year-over-year percentage change in online job postings for this sector." label="Explain YoY Growth" />
+                    <SortIcon field="yoy_growth_percent" sortField={matrixSortField} sortDirection={matrixSortDirection} />
                   </div>
                 </th>
                 <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleMatrixSort('hourly_income')} onKeyDown={(e) => onMatrixKeyDown(e, 'hourly_income')}>
-                  <div style={{ display: 'flex', alignItems: 'center' }}>
-                    Hourly Wage (40 hr/wk) <SortIcon field="hourly_income" sortField={matrixSortField} sortDirection={matrixSortDirection} />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    Hourly Wage (40 hr/wk)
+                    <InfoTip text="Estimated hourly pay range for the chosen seniority level." label="Explain Hourly Wage" />
+                    <SortIcon field="hourly_income" sortField={matrixSortField} sortDirection={matrixSortDirection} />
                   </div>
                 </th>
                 <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleMatrixSort('median_weekly_income')} onKeyDown={(e) => onMatrixKeyDown(e, 'median_weekly_income')}>
-                  <div style={{ display: 'flex', alignItems: 'center' }}>
-                    Median Weekly Wage <SortIcon field="median_weekly_income" sortField={matrixSortField} sortDirection={matrixSortDirection} />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    Median Weekly Wage
+                    <InfoTip text="Median weekly gross wage before tax for this sector and seniority level." label="Explain Median Weekly Wage" />
+                    <SortIcon field="median_weekly_income" sortField={matrixSortField} sortDirection={matrixSortDirection} />
                   </div>
                 </th>
-                <th scope="col">Strategic Quadrant Tier</th>
-                <th scope="col">Career Recommendation</th>
+                <th scope="col">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    Strategic Quadrant Tier
+                    <InfoTip text="Classifies sectors into Star (High Pay + Growth), High Demand, High Salary Niche, or Stable." label="Explain Strategic Quadrant Tier" />
+                  </div>
+                </th>
+                <th scope="col">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    Career Recommendation
+                    <InfoTip text="Actionable career positioning takeaway based on the sector's quadrant tier." label="Explain Career Recommendation" />
+                  </div>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -316,7 +339,7 @@ export default function IndustryQuadrant() {
                     type="text"
                     placeholder="Search e.g. Programmer, Nurse, Engineer, Manager…"
                     className="select-control"
-                    style={{ width: '300px', paddingLeft: '32px' }}
+                    style={{ width: '100%', maxWidth: '300px', paddingLeft: '32px' }}
                     value={occupationSearch}
                     onChange={(e) => setOccupationSearch(e.target.value)}
                     aria-label="Search ANZSCO Title or Code"
@@ -386,28 +409,51 @@ export default function IndustryQuadrant() {
               <thead>
                 <tr>
                   <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleOccSort('code')} onKeyDown={(e) => onOccKeyDown(e, 'code')}>
-                    <div style={{ display: 'flex', alignItems: 'center' }}>
-                      ANZSCO Code <SortIcon field="code" sortField={occSortField} sortDirection={occSortDirection} />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                      ANZSCO Code
+                      <InfoTip text="Official 4-digit Australian and New Zealand Standard Classification of Occupations code used by Stats NZ and Immigration NZ." label="Explain ANZSCO Code" />
+                      <SortIcon field="code" sortField={occSortField} sortDirection={occSortDirection} />
                     </div>
                   </th>
                   <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleOccSort('title')} onKeyDown={(e) => onOccKeyDown(e, 'title')}>
-                    <div style={{ display: 'flex', alignItems: 'center' }}>
-                      Occupation Title <SortIcon field="title" sortField={occSortField} sortDirection={occSortDirection} />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                      Occupation Title
+                      <InfoTip text="Standard ANZSCO occupation group title. Click any row to view its 58-quarter demand chart." label="Explain Occupation Title" />
+                      <SortIcon field="title" sortField={occSortField} sortDirection={occSortDirection} />
                     </div>
                   </th>
                   <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleOccSort('opportunity_score')} onKeyDown={(e) => onOccKeyDown(e, 'opportunity_score')}>
-                    <div style={{ display: 'flex', alignItems: 'center' }}>
-                      Opportunity Score <SortIcon field="opportunity_score" sortField={occSortField} sortDirection={occSortDirection} />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                      Opportunity Score (0–100)
+                      <InfoTip text="Unified 0–100 occupation score combining Pay Tier (45 pts) and YoY Demand Growth (55 pts)." label="Explain Occupation Opportunity Score" />
+                      <SortIcon field="opportunity_score" sortField={occSortField} sortDirection={occSortDirection} />
                     </div>
                   </th>
                   <th scope="col" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => handleOccSort('annual_change_percent')} onKeyDown={(e) => onOccKeyDown(e, 'annual_change_percent')}>
-                    <div style={{ display: 'flex', alignItems: 'center' }}>
-                      YoY Demand Growth (%) <SortIcon field="annual_change_percent" sortField={occSortField} sortDirection={occSortDirection} />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                      YoY Demand Growth (%)
+                      <InfoTip text="Annual percentage change in online job ads for this 4-digit ANZSCO occupation." label="Explain YoY Demand Growth" />
+                      <SortIcon field="annual_change_percent" sortField={occSortField} sortDirection={occSortDirection} />
                     </div>
                   </th>
-                  <th scope="col">Estimated Hourly Salary Range</th>
-                  <th scope="col">INZ Green List Visa Status</th>
-                  <th scope="col">Interactive Graph</th>
+                  <th scope="col">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                      Estimated Hourly Salary Range
+                      <InfoTip text="Indicative gross NZD hourly pay band based on role seniority tier." label="Explain Estimated Hourly Salary Range" />
+                    </div>
+                  </th>
+                  <th scope="col">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                      INZ Green List Visa Status
+                      <InfoTip text="Immigration NZ fast-track residence eligibility: Tier 1 (Straight to Residence), Tier 2 (Work to Residence), or Sector Agreement." label="Explain INZ Green List Status" />
+                    </div>
+                  </th>
+                  <th scope="col">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                      Interactive Graph
+                      <InfoTip text="Click any occupation row to open its 58-quarter historical demand chart." label="Explain Interactive Graph" />
+                    </div>
+                  </th>
                 </tr>
               </thead>
               <tbody>

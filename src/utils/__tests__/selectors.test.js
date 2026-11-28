@@ -133,15 +133,15 @@ describe('selectors.js unit tests', () => {
     assert.equal(allGL.length, 4);
   });
 
-  it('getOpportunityBadge returns correct qualitative rating bands', () => {
-    assert.equal(getOpportunityBadge(135).tier, 'high');
-    assert.equal(getOpportunityBadge(135).label, 'High Opportunity');
+  it('getOpportunityBadge returns correct qualitative rating bands (0-100 scale)', () => {
+    assert.equal(getOpportunityBadge(82).tier, 'high');
+    assert.equal(getOpportunityBadge(82).label, 'High Opportunity');
 
-    assert.equal(getOpportunityBadge(105).tier, 'moderate');
-    assert.equal(getOpportunityBadge(105).label, 'Balanced Market');
+    assert.equal(getOpportunityBadge(62).tier, 'moderate');
+    assert.equal(getOpportunityBadge(62).label, 'Balanced Market');
 
-    assert.equal(getOpportunityBadge(75).tier, 'competitive');
-    assert.equal(getOpportunityBadge(75).label, 'Competitive');
+    assert.equal(getOpportunityBadge(40).tier, 'competitive');
+    assert.equal(getOpportunityBadge(40).label, 'Competitive');
 
     assert.equal(getOpportunityBadge(null).tier, 'none');
   });

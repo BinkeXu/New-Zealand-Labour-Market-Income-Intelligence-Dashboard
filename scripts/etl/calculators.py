@@ -73,8 +73,8 @@ def calculate_opportunity_score(
     base_income: float = 1200.0
 ) -> Optional[float]:
     """
-    Calculates the Working-Age Population-Adjusted New Zealand Regional Opportunity Score.
-    Score = (Vacancies Per 100k Working-Age / 50.0) * (Median Weekly Income / Base Income) * 100
+    Legacy unnormalized Opportunity Score helper retained for backward compatibility.
+    Prefer the 0-100 normalized calculators below for dashboard presentation.
     """
     if vacancy_index is None or median_weekly_income is None:
         return None
@@ -86,6 +86,80 @@ def calculate_opportunity_score(
         score = (vacancy_index / 100.0) * (median_weekly_income / base_income) * 100.0
         
     return round(score, 2)
+
+
+def _clamp(value: float, low: float = 0.0, high: float = 100.0) -> float:
+    return max(low, min(high, value))
+
+
+def calculate_regional_opportunity_score(
+    median_weekly_income: Optional[float],
+    net_discretionary_income: Optional[float],
+    unemployment_rate: Optional[float],
+    vacancy_index: Optional[float],
+) -> Optional[float]:
+    """
+    Calculates a normalized 0-100 Regional Opportunity Score that avoids small-region
+    population-division distortion:
+      - Earnings Level (0-30 pts): median weekly wage relative to $1,600/wk
+      - After-Rent Cash (0-35 pts): net discretionary income relative to $1,000/wk
+      - Low Unemployment Advantage (0-20 pts): lower HLFS unemployment scores higher
+      - Hiring Momentum (0-15 pts): MBIE vacancy index relative to 150 baseline
+    """
+    if median_weekly_income is None or net_discretionary_income is None:
+        return None
+
+    wage_pts = _clamp((float(median_weekly_income) / 1600.0) * 30.0, 0.0, 30.0)
+    cash_pts = _clamp((float(net_discretionary_income) / 1000.0) * 35.0, 0.0, 35.0)
+    unemp_val = float(unemployment_rate) if unemployment_rate is not None else 5.7
+    unemp_pts = _clamp(((10.0 - unemp_val) / 7.0) * 20.0, 0.0, 20.0)
+    vac_val = float(vacancy_index) if vacancy_index is not None else 100.0
+    vac_pts = _clamp((vac_val / 150.0) * 15.0, 0.0, 15.0)
+
+    return round(_clamp(wage_pts + cash_pts + unemp_pts + vac_pts), 1)
+
+
+def calculate_normalized_sector_score(
+    median_weekly_income: Optional[float],
+    yoy_growth_percent: Optional[float],
+    vacancy_index: Optional[float],
+    share_weight: float = 1.0,
+    competition_index: float = 1.0,
+) -> Optional[float]:
+    """
+    Calculates a normalized 0-100 Industry / City-Industry Opportunity Score:
+      - Pay Benchmark (0-40 pts): weekly wage between $800 and $2,000
+      - YoY Hiring Growth (0-35 pts): annual growth between -15% and +25%
+      - Market Demand & Share (0-25 pts): share-weighted vacancy demand adjusted for competition
+    """
+    if median_weekly_income is None or vacancy_index is None:
+        return None
+
+    pay_pts = _clamp(((float(median_weekly_income) - 800.0) / 1200.0) * 40.0, 0.0, 40.0)
+    growth_val = float(yoy_growth_percent) if yoy_growth_percent is not None else 0.0
+    growth_pts = _clamp(((growth_val + 15.0) / 40.0) * 35.0, 0.0, 35.0)
+    comp_factor = min(1.5, max(0.5, 1.0 / max(0.5, float(competition_index))))
+    demand_raw = (float(vacancy_index) * float(share_weight) * comp_factor) / 220.0
+    demand_pts = _clamp(demand_raw * 25.0, 0.0, 25.0)
+
+    return round(_clamp(pay_pts + growth_pts + demand_pts), 1)
+
+
+def calculate_normalized_occupation_score(
+    mid_weekly_income: Optional[float],
+    annual_change_percent: Optional[float],
+) -> Optional[float]:
+    """
+    Calculates a normalized 0-100 ANZSCO Occupation Opportunity Score:
+      - Pay Tier (0-45 pts): weekly wage between $800 and $2,600
+      - YoY Demand Growth (0-55 pts): annual growth between -20% and +40%
+    """
+    if mid_weekly_income is None or annual_change_percent is None:
+        return None
+
+    pay_pts = _clamp(((float(mid_weekly_income) - 800.0) / 1800.0) * 45.0, 0.0, 45.0)
+    growth_pts = _clamp(((float(annual_change_percent) + 20.0) / 60.0) * 55.0, 0.0, 55.0)
+    return round(_clamp(pay_pts + growth_pts), 1)
 
 
 def calculate_yoy_growth(current_val: float, previous_val: float) -> Optional[float]:

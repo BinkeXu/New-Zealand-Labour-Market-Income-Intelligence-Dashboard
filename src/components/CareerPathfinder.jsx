@@ -62,7 +62,8 @@ export default function CareerPathfinder() {
     "hospitality_tourism": "Hospitality",
     "sales_retail": "Sales",
     "primary_agriculture": "Primary",
-    "education": "Education"
+    "education": "Education",
+    "other_services": "Other"
   };
 
   // Resolve dynamic level-specific salary benchmark
@@ -283,7 +284,7 @@ export default function CareerPathfinder() {
                 </div>
                 <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                   <a 
-                    href={`https://www.seek.co.nz/${encodeURIComponent((currentIndustryObj?.label || '').split(',')[0].trim())}-jobs/in-${encodeURIComponent(currentIndustryObj?.top_regions?.[0] || 'All-New-Zealand')}`}
+                    href={`https://www.seek.co.nz/${(currentIndustryObj?.label || '').split(',')[0].trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-jobs/in-${(currentIndustryObj?.top_regions?.[0] || 'All-New-Zealand').split('/')[0].trim().toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-outline"

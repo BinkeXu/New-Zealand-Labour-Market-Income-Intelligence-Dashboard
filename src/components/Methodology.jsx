@@ -1,10 +1,11 @@
 import React from 'react';
 import DownloadCSVButton from './DownloadCSVButton';
+import InfoTip from './InfoTip';
 import { Database, ShieldCheck, Calculator, CheckCircle, FileText, Layers, Users, TrendingUp, AlertTriangle, Home, UserX, ShieldAlert, BookOpen } from 'lucide-react';
 
 export default function Methodology() {
   const exportMethodologyData = [
-    { Metric: "Working-Age Opportunity Score", Formula: "(Vacancies per 100k Working-Age / 50.0) * (Median Wage / $1,200) * 100", Source: "MBIE Jobs Online & Stats NZ Census" },
+    { Metric: "Unified Opportunity Score (0–100)", Formula: "Regional: Earnings (30) + After-Rent Cash (35) + Low Unemp (20) + Hiring Momentum (15) | Sector: Pay (40) + Growth (35) + Demand (25)", Source: "MBIE Jobs Online & Stats NZ Census / HLFS" },
     { Metric: "Rent-Adjusted Purchasing Power", Formula: "(Net Discretionary Income / $800.00) * 100", Source: "Stats NZ Household Income & Tenancy Mean Rent" },
     { Metric: "Vacancies Per 100k Working-Age", Formula: "(MBIE Vacancy Index / Working-Age Population [15-64]) * 100,000", Source: "Stats NZ Working-Age Census (15-64)" },
     { Metric: "Hourly Wage Conversion", Formula: "Stats NZ Median Weekly Wage / 40.0 hours", Source: "Stats NZ Household Income Census" },
@@ -200,13 +201,13 @@ export default function Methodology() {
             {/* Opportunity Score Formula */}
             <div className="col-6 glass-card section-card" style={{ background: 'var(--table-header-bg)', border: '1px solid var(--border-accent)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-                <span className="badge badge-indigo">Working-Age Score</span>
+                <span className="badge badge-indigo">Unified 0–100 Scale</span>
                 <h4 style={{ fontSize: '1.1rem', fontWeight: '800', color: 'var(--text-main)' }}>
-                  Working-Age Opportunity Score
+                  Normalized Opportunity Score (0–100)
                 </h4>
               </div>
-              <div className="tabular-nums" style={{ fontFamily: 'monospace', fontSize: '0.95rem', fontWeight: '800', color: '#4f46e5', background: 'var(--bg-card)', padding: '12px 14px', borderRadius: '10px', border: '1px solid var(--border-subtle)', marginBottom: '10px' }}>
-                Opp Score = (Vacancies per 100k Working-Age / 50.0) × (Median Wage / $1,200) × 100
+              <div className="tabular-nums" style={{ fontFamily: 'monospace', fontSize: '0.9rem', fontWeight: '800', color: '#4f46e5', background: 'var(--bg-card)', padding: '12px 14px', borderRadius: '10px', border: '1px solid var(--border-subtle)', marginBottom: '10px' }}>
+                Regional = Earnings (30) + After-Rent Cash (35) + Low Unemp (20) + Hiring Momentum (15)
               </div>
               <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: '1.5' }}>
                 Filters out children (&lt;15) and retirees (65+) to measure per-capita job vacancy density relative to active job seekers.
@@ -242,11 +243,36 @@ export default function Methodology() {
             <table className="custom-table" aria-label="Dataset Provenance Table">
               <thead>
                 <tr>
-                  <th scope="col">Dataset Name</th>
-                  <th scope="col">Publishing Agency</th>
-                  <th scope="col">Project File Location</th>
-                  <th scope="col">Time Horizon & Frequency</th>
-                  <th scope="col">Key Extracted Variables</th>
+                  <th scope="col">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                      Dataset Name
+                      <InfoTip text="Official title of the public New Zealand government or open GIS dataset." label="Explain Dataset Name" />
+                    </div>
+                  </th>
+                  <th scope="col">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                      Publishing Agency
+                      <InfoTip text="Government ministry or open-data authority responsible for collecting and publishing the source data." label="Explain Publishing Agency" />
+                    </div>
+                  </th>
+                  <th scope="col">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                      Project File Location
+                      <InfoTip text="Exact path inside this repository where the raw or compiled dataset is stored for reproducibility." label="Explain Project File Location" />
+                    </div>
+                  </th>
+                  <th scope="col">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                      Time Horizon &amp; Frequency
+                      <InfoTip text="Historical date span covered by the dataset and how often the agency publishes updates." label="Explain Time Horizon & Frequency" />
+                    </div>
+                  </th>
+                  <th scope="col">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                      Key Extracted Variables
+                      <InfoTip text="Exact metrics and columns parsed by the Python ETL pipeline for the dashboard." label="Explain Key Extracted Variables" />
+                    </div>
+                  </th>
                 </tr>
               </thead>
               <tbody>

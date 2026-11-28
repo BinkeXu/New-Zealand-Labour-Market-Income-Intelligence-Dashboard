@@ -21,7 +21,8 @@ from scripts.etl.calculators import (
     calculate_vacancies_per_100k,
     calculate_net_discretionary_income,
     calculate_purchasing_power_index,
-    calculate_opportunity_score,
+    calculate_normalized_sector_score,
+    calculate_normalized_occupation_score,
     calculate_yoy_growth
 )
 from scripts.etl.income import load_population_data, load_regional_rent_data
@@ -145,9 +146,14 @@ def process_city_industry_breakdown() -> Dict[str, Any]:
             effective_weekly = salary['weekly'] * wage_factor
             hourly = calculate_hourly_wage(effective_weekly)
             
-            # Calibrate opportunity score using regional industry volume share weight
+            # Normalized 0-100 Opportunity Score calibrated by regional industry share weight
             ind_share = industry_shares.get(ind, {}).get(reg_name, 0.10)
-            opp_score = round(((curr_idx or 0) * (ind_share / 0.10)) * (effective_weekly / 1200.0), 2) if curr_idx else None
+            opp_score = calculate_normalized_sector_score(
+                effective_weekly,
+                yoy_growth,
+                curr_idx,
+                share_weight=(ind_share / 0.10),
+            ) if curr_idx else None
             
             breakdown_list.append({
                 "region_name": reg_name,
@@ -205,7 +211,7 @@ def process_industry_matrix() -> Dict[str, Any]:
                 
             salary = INDUSTRY_BENCHMARKS.get(ind, {'weekly': 1250, 'annual': 65000, 'description': 'General Sector'})
             hourly = calculate_hourly_wage(salary['weekly'])
-            opp_score = calculate_opportunity_score(current_idx, salary['weekly'])
+            opp_score = calculate_normalized_sector_score(salary['weekly'], yoy_growth, current_idx)
             
             high_salary = salary['weekly'] >= 1400
             high_growth = (yoy_growth is not None) and (yoy_growth >= 0.0)
@@ -324,9 +330,8 @@ def process_detailed_occupations() -> Dict[str, Any]:
             hourly_tier = "$26.44 - $36.06 / hr"
             mid_hourly = 30.0
 
-        # Calculate ANZSCO opportunity score
-        baseline_idx = max(20.0, 100.0 + (change or 0.0) * 3)
-        opp_score = calculate_opportunity_score(baseline_idx, mid_hourly * 40.0)
+        # Normalized 0-100 ANZSCO opportunity score
+        opp_score = calculate_normalized_occupation_score(mid_hourly * 40.0, change)
             
         # Extract historical quarters for this specific ANZSCO role
         role_history = []
@@ -409,6 +414,60 @@ def generate_career_pathfinder_rules():
                 "market_outlook": "Strong Infrastructure Demand",
                 "inz_visa_status": "🟢 INZ Green List Tier 1 / Tier 2",
                 "nz_relocation_advice": "Christchurch/Canterbury and regional South Island have massive ongoing civil infrastructure rebuild & renewable energy projects."
+            },
+            {
+                "id": "education",
+                "label": "Education & Training",
+                "top_regions": ["Auckland", "Canterbury", "Wellington", "Waikato"],
+                "median_salary": "$71,760 / yr ($1,380/wk • $34.50/hr)",
+                "market_outlook": "Steady National Demand",
+                "inz_visa_status": "🟢 INZ Green List Tier 1 (Primary & Secondary Teachers)",
+                "nz_relocation_advice": "Strong demand for registered primary, secondary (STEM), and early childhood teachers across Auckland, Canterbury, and Waikato."
+            },
+            {
+                "id": "manufacturing_logistics",
+                "label": "Manufacturing, Supply Chain & Logistics",
+                "top_regions": ["Auckland", "Waikato", "Canterbury", "Bay of Plenty"],
+                "median_salary": "$65,000 / yr ($1,250/wk • $31.25/hr)",
+                "market_outlook": "Steady Replacement Demand",
+                "inz_visa_status": "🟣 Sector Agreements / Accredited Employer Work Visa",
+                "nz_relocation_advice": "South Auckland, Hamilton/Waikato, Tauranga, and Christchurch serve as New Zealand's core industrial and freight hubs."
+            },
+            {
+                "id": "primary_agriculture",
+                "label": "Primary Industries, Dairy & Agribusiness",
+                "top_regions": ["Waikato", "Canterbury", "Otago/Southland", "Manawatu-Whanganui/Taranaki"],
+                "median_salary": "$61,360 / yr ($1,180/wk • $29.50/hr)",
+                "market_outlook": "High Regional Volume",
+                "inz_visa_status": "🟡 INZ Green List Tier 2 (Dairy Farm Managers)",
+                "nz_relocation_advice": "Waikato, Canterbury, and Southland offer lower living costs and strong demand for dairy, horticulture, and agri-tech roles."
+            },
+            {
+                "id": "sales_retail",
+                "label": "Sales, Retail & Account Management",
+                "top_regions": ["Auckland", "Wellington", "Canterbury", "Bay of Plenty"],
+                "median_salary": "$58,240 / yr ($1,120/wk • $28.00/hr)",
+                "market_outlook": "Accessible Entry & B2B Growth",
+                "inz_visa_status": "Standard Skilled Pathway",
+                "nz_relocation_advice": "B2B commercial sales and account management roles concentrate in Auckland and Wellington, while retail spans all major centres."
+            },
+            {
+                "id": "hospitality_tourism",
+                "label": "Hospitality, Tourism & Culinary",
+                "top_regions": ["Otago/Southland", "Auckland", "Wellington", "Bay of Plenty"],
+                "market_outlook": "Seasonal & Tourism Recovery",
+                "median_salary": "$54,600 / yr ($1,050/wk • $26.25/hr)",
+                "inz_visa_status": "Standard Skilled / Seasonal Pathway",
+                "nz_relocation_advice": "Queenstown/Otago, Auckland, and Rotorua/BOP drive tourism and hospitality hiring, with strong seasonal peaks."
+            },
+            {
+                "id": "other_services",
+                "label": "Public Administration, Transport & Other Services",
+                "top_regions": ["Wellington", "Auckland", "Canterbury", "Waikato"],
+                "median_salary": "$65,000 / yr ($1,250/wk • $31.25/hr)",
+                "market_outlook": "Consistent Essential Services",
+                "inz_visa_status": "🟣 Transport Sector Agreement (Bus/Truck Drivers)",
+                "nz_relocation_advice": "Wellington leads in public administration and government services, while transport roles span all regional freight corridors."
             }
         ],
         "career_level_guidance": {

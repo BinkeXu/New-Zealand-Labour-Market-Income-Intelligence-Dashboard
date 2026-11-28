@@ -4,11 +4,11 @@
     "source_income": "Stats NZ Income Census (2025)",
     "source_rent": "Stats NZ Mean Weekly Rent (2026)",
     "source_population": "Stats NZ Census Working-Age Population (Ages 15-64)",
+    "source_unemployment": "Stats NZ Household Labour Force Survey (September 2026 Quarter)",
     "income_year": 2025,
     "national_median_weekly": 1380.0,
     "national_median_hourly": 34.5,
-    "total_regions_covered": 10,
-    "source_unemployment": "Stats NZ Household Labour Force Survey (September 2026 Quarter)"
+    "total_regions_covered": 10
   },
   "regions": [
     {
@@ -29,21 +29,21 @@
       "median_weekly_income": 1438.0,
       "mean_weekly_rent": 618.5,
       "net_discretionary_income": 819.5,
+      "rent_to_income_pct": 43.0,
+      "unemployment_rate": 6.3,
       "purchasing_power_index": 102.44,
       "annualized_income": 74776.0,
       "hourly_income": 35.95,
-      "opportunity_score": 29.0,
+      "opportunity_score": 77.8,
       "top_key_industries": [
-        "IT",
-        "Healthcare",
-        "Business Services"
+        "Primary",
+        "Construction",
+        "Manufacturing"
       ],
       "data_source_vacancy": "MBIE Jobs Online Quarterly Release (March 2026)",
       "data_source_income": "Stats NZ Household Income Census (2025)",
       "data_source_rent": "Stats NZ / MBIE Tenancy Services Mean Weekly Rent (2026)",
-      "data_source_population": "Stats NZ Census Working-Age Population (Ages 15-64)",
-      "unemployment_rate": 6.3,
-      "rent_to_income_pct": 43.0
+      "data_source_population": "Stats NZ Census Working-Age Population (Ages 15-64)"
     },
     {
       "region_name": "Waikato",
@@ -63,21 +63,21 @@
       "median_weekly_income": 1304.0,
       "mean_weekly_rent": 520.0,
       "net_discretionary_income": 784.0,
+      "rent_to_income_pct": 39.9,
+      "unemployment_rate": 6.3,
       "purchasing_power_index": 98.0,
       "annualized_income": 67808.0,
       "hourly_income": 32.6,
-      "opportunity_score": 198.47,
+      "opportunity_score": 77.5,
       "top_key_industries": [
-        "Construction",
-        "Primary Industry",
-        "Manufacturing"
+        "Primary",
+        "Manufacturing",
+        "Construction"
       ],
       "data_source_vacancy": "MBIE Jobs Online Quarterly Release (March 2026)",
       "data_source_income": "Stats NZ Household Income Census (2025)",
       "data_source_rent": "Stats NZ / MBIE Tenancy Services Mean Weekly Rent (2026)",
-      "data_source_population": "Stats NZ Census Working-Age Population (Ages 15-64)",
-      "unemployment_rate": 6.3,
-      "rent_to_income_pct": 39.9
+      "data_source_population": "Stats NZ Census Working-Age Population (Ages 15-64)"
     },
     {
       "region_name": "Bay of Plenty",
@@ -96,21 +96,21 @@
       "median_weekly_income": 1296.0,
       "mean_weekly_rent": 545.0,
       "net_discretionary_income": 751.0,
+      "rent_to_income_pct": 42.1,
+      "unemployment_rate": 4.4,
       "purchasing_power_index": 93.88,
       "annualized_income": 67392.0,
       "hourly_income": 32.4,
-      "opportunity_score": 404.75,
+      "opportunity_score": 81.6,
       "top_key_industries": [
-        "Construction",
-        "Primary Industry",
-        "Manufacturing"
+        "Primary",
+        "Manufacturing",
+        "Health care"
       ],
       "data_source_vacancy": "MBIE Jobs Online Quarterly Release (March 2026)",
       "data_source_income": "Stats NZ Household Income Census (2025)",
       "data_source_rent": "Stats NZ / MBIE Tenancy Services Mean Weekly Rent (2026)",
-      "data_source_population": "Stats NZ Census Working-Age Population (Ages 15-64)",
-      "unemployment_rate": 4.4,
-      "rent_to_income_pct": 42.1
+      "data_source_population": "Stats NZ Census Working-Age Population (Ages 15-64)"
     },
     {
       "region_name": "Northland",
@@ -129,21 +129,21 @@
       "median_weekly_income": 1305.0,
       "mean_weekly_rent": 480.0,
       "net_discretionary_income": 825.0,
+      "rent_to_income_pct": 36.8,
+      "unemployment_rate": 8.3,
       "purchasing_power_index": 103.12,
       "annualized_income": 67860.0,
       "hourly_income": 32.62,
-      "opportunity_score": 649.83,
+      "opportunity_score": 73.2,
       "top_key_industries": [
         "Construction",
-        "Primary Industry",
-        "Manufacturing"
+        "Manufacturing",
+        "Hospitality"
       ],
       "data_source_vacancy": "MBIE Jobs Online Quarterly Release (March 2026)",
       "data_source_income": "Stats NZ Household Income Census (2025)",
       "data_source_rent": "Stats NZ / MBIE Tenancy Services Mean Weekly Rent (2026)",
-      "data_source_population": "Stats NZ Census Working-Age Population (Ages 15-64)",
-      "unemployment_rate": 8.3,
-      "rent_to_income_pct": 36.8
+      "data_source_population": "Stats NZ Census Working-Age Population (Ages 15-64)"
     },
     {
       "region_name": "Gisborne/Hawkes Bay",
@@ -162,21 +162,21 @@
       "median_weekly_income": 1343.0,
       "mean_weekly_rent": 490.0,
       "net_discretionary_income": 853.0,
+      "rent_to_income_pct": 36.5,
+      "unemployment_rate": 5.4,
       "purchasing_power_index": 106.62,
       "annualized_income": 69836.0,
       "hourly_income": 33.58,
-      "opportunity_score": 286.79,
+      "opportunity_score": 83.2,
       "top_key_industries": [
-        "Construction",
-        "Primary Industry",
-        "Manufacturing"
+        "Primary",
+        "Manufacturing",
+        "Health care"
       ],
       "data_source_vacancy": "MBIE Jobs Online Quarterly Release (March 2026)",
       "data_source_income": "Stats NZ Household Income Census (2025)",
       "data_source_rent": "Stats NZ / MBIE Tenancy Services Mean Weekly Rent (2026)",
-      "data_source_population": "Stats NZ Census Working-Age Population (Ages 15-64)",
-      "unemployment_rate": 5.4,
-      "rent_to_income_pct": 36.5
+      "data_source_population": "Stats NZ Census Working-Age Population (Ages 15-64)"
     },
     {
       "region_name": "Manawatu-Whanganui/Taranaki",
@@ -196,22 +196,22 @@
       "median_weekly_income": 1344.0,
       "mean_weekly_rent": 450.0,
       "net_discretionary_income": 894.0,
+      "rent_to_income_pct": 33.5,
+      "unemployment_rate": 5.8,
       "purchasing_power_index": 111.75,
       "annualized_income": 69888.0,
       "hourly_income": 33.6,
-      "opportunity_score": 265.39,
+      "opportunity_score": 83.5,
       "top_key_industries": [
-        "Construction",
-        "Primary Industry",
-        "Manufacturing"
+        "Health care",
+        "Manufacturing",
+        "Hospitality"
       ],
       "data_source_vacancy": "MBIE Jobs Online Quarterly Release (March 2026)",
       "data_source_income": "Stats NZ Household Income Census (2025)",
       "data_source_rent": "Stats NZ / MBIE Tenancy Services Mean Weekly Rent (2026)",
       "data_source_population": "Stats NZ Census Working-Age Population (Ages 15-64)",
-      "unemployment_rate": 5.8,
-      "unemployment_note": "Manawat\u016b-Whanganui 6.3%, Taranaki 4.8%",
-      "rent_to_income_pct": 33.5
+      "unemployment_note": "Manawat\u016b-Whanganui 6.3%, Taranaki 4.8%"
     },
     {
       "region_name": "Wellington",
@@ -231,21 +231,21 @@
       "median_weekly_income": 1496.0,
       "mean_weekly_rent": 553.0,
       "net_discretionary_income": 943.0,
+      "rent_to_income_pct": 37.0,
+      "unemployment_rate": 4.9,
       "purchasing_power_index": 117.88,
       "annualized_income": 77792.0,
       "hourly_income": 37.4,
-      "opportunity_score": 93.44,
+      "opportunity_score": 87.5,
       "top_key_industries": [
-        "IT",
-        "Healthcare",
-        "Business Services"
+        "Primary",
+        "Health care",
+        "Manufacturing"
       ],
       "data_source_vacancy": "MBIE Jobs Online Quarterly Release (March 2026)",
       "data_source_income": "Stats NZ Household Income Census (2025)",
       "data_source_rent": "Stats NZ / MBIE Tenancy Services Mean Weekly Rent (2026)",
-      "data_source_population": "Stats NZ Census Working-Age Population (Ages 15-64)",
-      "unemployment_rate": 4.9,
-      "rent_to_income_pct": 37.0
+      "data_source_population": "Stats NZ Census Working-Age Population (Ages 15-64)"
     },
     {
       "region_name": "Tasman/Nelson/Marlborough/West Coast",
@@ -265,21 +265,21 @@
       "median_weekly_income": 1253.0,
       "mean_weekly_rent": 465.0,
       "net_discretionary_income": 788.0,
+      "rent_to_income_pct": 37.1,
+      "unemployment_rate": 4.1,
       "purchasing_power_index": 98.5,
       "annualized_income": 65156.0,
       "hourly_income": 31.32,
-      "opportunity_score": 474.59,
+      "opportunity_score": 82.9,
       "top_key_industries": [
-        "Construction",
-        "Primary Industry",
-        "Manufacturing"
+        "Manufacturing",
+        "Health care",
+        "Construction"
       ],
       "data_source_vacancy": "MBIE Jobs Online Quarterly Release (March 2026)",
       "data_source_income": "Stats NZ Household Income Census (2025)",
       "data_source_rent": "Stats NZ / MBIE Tenancy Services Mean Weekly Rent (2026)",
-      "data_source_population": "Stats NZ Census Working-Age Population (Ages 15-64)",
-      "unemployment_rate": 4.1,
-      "rent_to_income_pct": 37.1
+      "data_source_population": "Stats NZ Census Working-Age Population (Ages 15-64)"
     },
     {
       "region_name": "Canterbury",
@@ -298,21 +298,21 @@
       "median_weekly_income": 1343.0,
       "mean_weekly_rent": 519.0,
       "net_discretionary_income": 824.0,
+      "rent_to_income_pct": 38.6,
+      "unemployment_rate": 4.7,
       "purchasing_power_index": 103.0,
       "annualized_income": 69836.0,
       "hourly_income": 33.58,
-      "opportunity_score": 130.55,
+      "opportunity_score": 84.2,
       "top_key_industries": [
-        "Construction",
-        "Primary Industry",
-        "Manufacturing"
+        "Manufacturing",
+        "Primary",
+        "Construction"
       ],
       "data_source_vacancy": "MBIE Jobs Online Quarterly Release (March 2026)",
       "data_source_income": "Stats NZ Household Income Census (2025)",
       "data_source_rent": "Stats NZ / MBIE Tenancy Services Mean Weekly Rent (2026)",
-      "data_source_population": "Stats NZ Census Working-Age Population (Ages 15-64)",
-      "unemployment_rate": 4.7,
-      "rent_to_income_pct": 38.6
+      "data_source_population": "Stats NZ Census Working-Age Population (Ages 15-64)"
     },
     {
       "region_name": "Otago/Southland",
@@ -332,22 +332,22 @@
       "median_weekly_income": 1307.0,
       "mean_weekly_rent": 495.0,
       "net_discretionary_income": 812.0,
+      "rent_to_income_pct": 37.9,
+      "unemployment_rate": 4.0,
       "purchasing_power_index": 101.5,
       "annualized_income": 67964.0,
       "hourly_income": 32.67,
-      "opportunity_score": 438.57,
+      "opportunity_score": 85.1,
       "top_key_industries": [
         "Construction",
-        "Primary Industry",
-        "Manufacturing"
+        "Manufacturing",
+        "Hospitality"
       ],
       "data_source_vacancy": "MBIE Jobs Online Quarterly Release (March 2026)",
       "data_source_income": "Stats NZ Household Income Census (2025)",
       "data_source_rent": "Stats NZ / MBIE Tenancy Services Mean Weekly Rent (2026)",
       "data_source_population": "Stats NZ Census Working-Age Population (Ages 15-64)",
-      "unemployment_rate": 4.0,
-      "unemployment_note": "Otago 3.3%, Southland 5.6%",
-      "rent_to_income_pct": 37.9
+      "unemployment_note": "Otago 3.3%, Southland 5.6%"
     }
   ],
   "national_income_distribution": {

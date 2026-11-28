@@ -24,6 +24,9 @@ from scripts.etl.calculators import (
     calculate_net_discretionary_income,
     calculate_purchasing_power_index,
     calculate_opportunity_score,
+    calculate_regional_opportunity_score,
+    calculate_normalized_sector_score,
+    calculate_normalized_occupation_score,
     calculate_yoy_growth,
     sanitize_val
 )
@@ -54,6 +57,19 @@ class TestCalculators(unittest.TestCase):
 
     def test_calculate_opportunity_score(self):
         self.assertEqual(calculate_opportunity_score(100.0, 1200.0, working_age_population=100000), 200.0)
+
+    def test_normalized_0_to_100_opportunity_scores(self):
+        reg_score = calculate_regional_opportunity_score(1496.0, 943.0, 4.9, 104.5)
+        self.assertGreaterEqual(reg_score, 0.0)
+        self.assertLessEqual(reg_score, 100.0)
+
+        sec_score = calculate_normalized_sector_score(1850.0, 6.0, 110.0)
+        self.assertGreaterEqual(sec_score, 0.0)
+        self.assertLessEqual(sec_score, 100.0)
+
+        occ_score = calculate_normalized_occupation_score(1800.0, 15.0)
+        self.assertGreaterEqual(occ_score, 0.0)
+        self.assertLessEqual(occ_score, 100.0)
 
     def test_calculate_yoy_growth(self):
         self.assertEqual(calculate_yoy_growth(110.0, 100.0), 10.0)

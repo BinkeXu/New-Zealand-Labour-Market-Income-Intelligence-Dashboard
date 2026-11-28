@@ -6,7 +6,7 @@ import math
 import re
 from typing import Dict, Any, List
 from scripts.etl.ingestion import load_csv_dataset, load_clean_quarterly_series
-from scripts.etl.calculators import sanitize_val
+from scripts.etl.calculators import sanitize_val, calculate_normalized_sector_score
 
 def process_job_volumes(leed_path, geo_path, output_path, benchmarks_path):
     print("Loading geographic units (Business Demography) dataset...")
@@ -223,9 +223,15 @@ def process_level_industry_benchmarks() -> Dict[str, Any]:
                 wage_factor = reg_wage / 1380.0
                 effective_weekly = level_weekly * wage_factor
                 
-                # Opportunity Score = (Vacancy Index * Share) * (Wage / 1200) / Competition Index
+                # Normalized 0-100 Opportunity Score weighted by regional share and seniority competition
                 if curr_idx:
-                    opp_score = round(((curr_idx) * (ind_share / 0.10)) * (effective_weekly / 1200.0) * (1.0 / comp_index), 2)
+                    opp_score = calculate_normalized_sector_score(
+                        effective_weekly,
+                        0.0,
+                        curr_idx,
+                        share_weight=(ind_share / 0.10),
+                        competition_index=comp_index,
+                    )
                 else:
                     opp_score = None
                     

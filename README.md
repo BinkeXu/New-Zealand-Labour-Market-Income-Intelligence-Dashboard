@@ -75,7 +75,7 @@ flowchart TD
   - **By Income Source**: 4 core income streams (Wages, Self-Employment, Government Transfers, Combined).
   - **Ethnicity Demographics**: Stats NZ median hourly and weekly earnings across ethnic groups.
   - **Gender & Pay Tiers**: Gender earnings differentials ($37.50/hr Male vs $31.18/hr Female) and national pay brackets.
-  - **Percentile Calculator**: Direct access to the IRD 2.46M taxpayer percentile ranking engine.
+  - **Percentile Calculator**: Direct access to the IRD 2.84M taxpayer percentile ranking engine.
 
 ### 📊 5. Interactive Historical Trend Modals & Time-Series Analytics
 - **KPI Trend Modals**: Clicking any KPI card opens an interactive, centered modal dialog displaying historical trend charts with dynamic time-range filter controls (**`1Y`**, **`3Y`**, **`5Y`**, **`10Y`**, **`All`**) and CSV data export:
@@ -110,10 +110,10 @@ flowchart TD
 ### 🏛️ 9. Head-to-Head Regional Relocation Comparator & Net Take-Home Pay
 - **Net Take-Home Pay (After PAYE & ACC)**: Client-side mathematical model of official Inland Revenue Department (IRD) tax brackets (10.5% – 39%) and the 1.60% ACC Earner's Levy (capped at $142,283 income). Provides a toggle between Gross Pre-Tax Wages and True Net Take-Home Pay across all regional purchasing power tables and the percentile calculator.
 - **Side-by-Side Relocation Comparator (`CityComparisonWidget.jsx`)**: 2-column comparative tool enabling users to benchmark any two NZ regions head-to-head (e.g. Auckland vs Canterbury) across median income, rent, remaining discretionary cash, vacancy density, regional unemployment rates, rent-to-income ratio, and annual net cash difference.
-- **Qualitative Opportunity Score Badges**: Intuitive visual rating bands demystifying Opportunity Scores across all tables:
-  - `🟢 High Opportunity (120+)`: Strong vacancy density & premium wage yields.
-  - `🟡 Balanced Market (90–119)`: Stable replacement hiring and steady pay.
-  - `🔴 Competitive (<90)`: Tighter vacancy availability relative to workforce size.
+- **Qualitative Opportunity Score Badges (Unified 0–100 Scale)**: Intuitive visual rating bands demystifying Opportunity Scores consistently across all tabs:
+  - `🟢 High Opportunity (70+)`: Strong pay, purchasing power & hiring momentum.
+  - `🟡 Balanced Market (50–69)`: Steady replacement hiring & competitive pay.
+  - `🔴 Competitive (<50)`: Tighter market or lower relative pay/growth.
 - **Executive Market Snapshot (TL;DR)**: Top-of-page executive briefing banner on the Overview tab summarizing macro hiring momentum, purchasing power standouts (Canterbury & Waikato), and immigration residence pathways.
 - **Actionable Career Links**: Direct 1-click dynamic query links to live vacancy listings on SEEK NZ and TradeMe Jobs within Career Pathfinder.
 
@@ -121,9 +121,11 @@ flowchart TD
 - **Real-World Annual Openings**: Extrapolates absolute annual job opening estimates across regions, industries, and seniority levels using official Stats NZ LEED turnover rates and Business Demography workforce counts.
 - **Seniority-Level Specific Benchmarks**: Dynamic selectors allowing users to filter salary benchmarks and opportunity scores by Junior (0-2 Yrs), Intermediate (3-5 Yrs), Senior (6+ Yrs), and Lead/Executive (10+ Yrs) experience levels.
 
-### 🏠 11. Market Concentration Volume-Weighted Opportunity Score & Regional Matrix
-- **Calibrated Opportunity Score Formula**: Combines MBIE Vacancy Indices with regional industry hiring volume shares ($S_{\text{region, industry}}$) and median weekly earnings to prevent index baseline distortions in small regions:
-  $$\text{Opportunity Score}_{\text{region, industry}} = \left(\text{Vacancy Index} \times \frac{S_{\text{region, industry}}}{10\%}\right) \times \left(\frac{\text{Effective Weekly Income}}{\$1,200}\right)$$
+### 🏠 11. Unified 0–100 Opportunity Score & Regional Matrix
+- **Unified 0–100 Opportunity Score**: Every Opportunity Score across Regions, Industry Sectors, City × Industry cells, and ANZSCO Occupations is normalised onto a single **0–100 scale** (preventing small-region population-division distortion):
+  - **Regional (0–100)**: Earnings Level (30 pts) + After-Rent Discretionary Cash (35 pts) + Low Unemployment Advantage (20 pts) + Hiring Momentum (15 pts).
+  - **Industry / City × Industry (0–100)**: Pay Benchmark (40 pts) + YoY Hiring Growth (35 pts) + Market Demand & Share Weight (25 pts).
+  - **ANZSCO Occupation (0–100)**: Pay Tier (45 pts) + YoY Demand Growth (55 pts).
 - **Real Purchasing Power Index**:
   $$\text{Net Discretionary Income} = \text{Median Weekly Wage} - \text{Mean Weekly Rent}$$
 - **Granular Table Displays**: Opportunity Scores are computed and displayed for every region, every city/region x industry matrix cell, every industry sector, and every 4-digit ANZSCO occupation.
@@ -174,6 +176,7 @@ flowchart TD
 - **Unified Atmospheric Canvas**: Replaced conflicting multi-colored background radials with a subtle top-center ambient glow (`radial-gradient(circle at 50% -10%, rgba(99, 102, 241, 0.04) 0%, transparent 55%)`) for maximum contrast and pristine card legibility in both light and dark themes.
 - **Typographic Scale & Legibility**: Elevated section titles to `1.4rem` with `-0.03em` tracking and enhanced subtitles with `text-wrap: pretty` and `1.55` line-height for a commanding ~2.4× typographic scale.
 - **Touch-Scrolling Navigation**: Responsive `.nav-tabs` equipped with `-webkit-overflow-scrolling: touch` and hidden scrollbars, preventing multi-row layout fragmentation on mobile and tablet devices.
+- **Mobile, iPad & Legacy Browser Hardening**: Zero horizontal page overflow down to `320px–375px` mobile screens, `44px` minimum touch targets, `16px` mobile inputs (preventing iOS Safari auto-zoom), scroll-safe backgrounds on iOS (`background-attachment: scroll`), solid card fallbacks for browsers without `backdrop-filter`, and portal-rendered `InfoTip` (`?`) plain-English explainers on every KPI card and table column header.
 
 ---
 

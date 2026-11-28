@@ -33,8 +33,8 @@ export function DataProvider({ children }) {
           fetch('/data/job_volume_estimates.json')
         ]);
 
-        if (!resMonthly.ok || !resRegional.ok || !resCityIndustry.ok) {
-          throw new Error('Failed to load JSON datasets. Ensure ETL pipeline has been executed.');
+        if (!resMonthly.ok || !resRegional.ok || !resCityIndustry.ok || !resIndustry.ok || !resOccupation.ok || !resRules.ok) {
+          throw new Error('Failed to load one or more core JSON datasets. Ensure the ETL pipeline has been executed.');
         }
 
         const dataMonthly = await resMonthly.json();

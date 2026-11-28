@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "source": "Stats NZ Household Labour Force Survey (September 2026 Quarter)",
+    "quarter": "Sept-26"
+  },
+  "regions": {
+    "Auckland": { "unemployment_rate": 6.3, "note": null },
+    "Waikato": { "unemployment_rate": 6.3, "note": null },
+    "Bay of Plenty": { "unemployment_rate": 4.4, "note": null },
+    "Northland": { "unemployment_rate": 8.3, "note": null },
+    "Gisborne/Hawkes Bay": { "unemployment_rate": 5.4, "note": null },
+    "Manawatu-Whanganui/Taranaki": { "unemployment_rate": 5.8, "note": "Manawatū-Whanganui 6.3%, Taranaki 4.8%" },
+    "Wellington": { "unemployment_rate": 4.9, "note": null },
+    "Tasman/Nelson/Marlborough/West Coast": { "unemployment_rate": 4.1, "note": null },
+    "Canterbury": { "unemployment_rate": 4.7, "note": null },
+    "Otago/Southland": { "unemployment_rate": 4.0, "note": "Otago 3.3%, Southland 5.6%" }
+  }
+}

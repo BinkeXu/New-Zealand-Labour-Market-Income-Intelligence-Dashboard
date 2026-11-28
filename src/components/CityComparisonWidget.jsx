@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { ArrowRight, MapPin, DollarSign, Home, TrendingUp, Sparkles, ShieldCheck } from 'lucide-react';
 import { calculateNZTakeHomePay, getOpportunityBadge } from '../utils/selectors';
 
-export default function CityComparisonWidget({ regions, externalCompareRequest }) {
+export default function CityComparisonWidget({ regions, externalCompareRequest, embedded = false }) {
   const [regionAId, setRegionAId] = useState('Auckland');
   const [regionBId, setRegionBId] = useState('Canterbury');
   const [compareTakeHome, setCompareTakeHome] = useState(true);
@@ -43,9 +43,16 @@ export default function CityComparisonWidget({ regions, externalCompareRequest }
   const badgeA = getOpportunityBadge(regA.opportunity_score);
   const badgeB = getOpportunityBadge(regB.opportunity_score);
 
+  const Wrapper = embedded ? 'div' : 'section';
   return (
-    <section ref={sectionRef} className="glass-card section-card" style={{ marginBottom: '28px' }} aria-labelledby="city-comparator-title">
+    <Wrapper
+      ref={sectionRef}
+      className={embedded ? '' : 'glass-card section-card'}
+      style={embedded ? {} : { marginBottom: '28px' }}
+      aria-labelledby="city-comparator-title"
+    >
       <div className="card-header-flex" style={{ marginBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>
+        {!embedded && (
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Sparkles size={20} className="text-gradient" aria-hidden="true" />
@@ -57,6 +64,7 @@ export default function CityComparisonWidget({ regions, externalCompareRequest }
             Compare real living costs, tax-adjusted take-home pay, and job opportunities between any two New Zealand regions.
           </p>
         </div>
+        )}
 
         {/* Take-Home Toggle */}
         <div className="nav-tabs" role="group" aria-label="Tax adjustment toggle" style={{ padding: '3px' }}>
@@ -78,7 +86,7 @@ export default function CityComparisonWidget({ regions, externalCompareRequest }
       </div>
 
       {/* Selectors */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', gap: '16px', alignItems: 'center', marginBottom: '20px' }}>
+      <div className="comparator-selectors">
         <div>
           <label htmlFor="reg-a-select" className="navbar-subtitle" style={{ display: 'block', marginBottom: '6px' }}>Region A (Baseline):</label>
           <select 
@@ -238,7 +246,7 @@ export default function CityComparisonWidget({ regions, externalCompareRequest }
           </div>
         </div>
       )}
-    </section>
+    </Wrapper>
   );
 }
 
@@ -248,4 +256,5 @@ CityComparisonWidget.propTypes = {
     regionName: PropTypes.string,
     nonce: PropTypes.number,
   }),
+  embedded: PropTypes.bool,
 };

@@ -173,21 +173,21 @@ export function selectFilteredIndustryMatrix(industryData, selectedQuadrant, sor
 }
 
 /**
- * Evaluates a qualitative Opportunity Score tier and returns label and badge styling metadata.
+ * Evaluates a qualitative Opportunity Score tier (unified 0-100 scale) and returns label and badge styling metadata.
  * Benchmarks:
- * - 120+: High Opportunity (Substantial job density and wage premium)
- * - 90 - 119: Balanced Market (Stable replacement hiring and steady pay)
- * - < 90: Competitive (Tight market with lower vacancies per capita)
+ * - 70+: High Opportunity (Strong pay, purchasing power & hiring momentum)
+ * - 50 - 69: Balanced Market (Steady replacement hiring & competitive pay)
+ * - < 50: Competitive (Tighter market or lower relative pay/growth)
  */
 export function getOpportunityBadge(score) {
   if (score == null || isNaN(score)) {
     return { label: 'Unrated', variant: 'badge-neutral', tier: 'none' };
   }
   const num = Number(score);
-  if (num >= 120) {
+  if (num >= 70) {
     return { label: 'High Opportunity', variant: 'badge-emerald', tier: 'high', iconColor: '#059669' };
   }
-  if (num >= 90) {
+  if (num >= 50) {
     return { label: 'Balanced Market', variant: 'badge-amber', tier: 'moderate', iconColor: '#d97706' };
   }
   return { label: 'Competitive', variant: 'badge-rose', tier: 'competitive', iconColor: '#e11d48' };

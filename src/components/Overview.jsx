@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import KPICards from './KPICards';
 import HistoricalChartModal from './HistoricalChartModal';
 import PercentileCalculator from './PercentileCalculator';
+import InfoTip from './InfoTip';
 import { useDashboardData, useNavigation } from '../context/DashboardContext';
 import { selectOverviewChartData, selectNationalIncomeDistribution } from '../utils/selectors';
 import { 
@@ -15,6 +16,7 @@ export default function Overview() {
   const { monthlyData, regionalData, irdIncomeData } = useDashboardData();
   const { setActiveTab } = useNavigation();
   const [timeRange, setTimeRange] = useState('5Y');
+  const [showRegionalLines, setShowRegionalLines] = useState(true);
   const [incomeTab, setIncomeTab] = useState('sources');
   const [activeModalMetric, setActiveModalMetric] = useState(null);
   const [activeModalData, setActiveModalData] = useState(null);
@@ -115,8 +117,27 @@ export default function Overview() {
             </p>
           </div>
 
-          {/* Time Horizon Button Selector */}
-          <div className="nav-tabs" role="group" aria-label="Chart Time Range Selector">
+          {/* Time Horizon Button Selector & Series Mode */}
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
+            <div className="nav-tabs" role="group" aria-label="Chart Series Display Mode">
+              <button
+                type="button"
+                className={`nav-tab-btn ${showRegionalLines ? 'active' : ''}`}
+                onClick={() => setShowRegionalLines(true)}
+                style={{ padding: '6px 12px', minHeight: '34px', fontSize: '0.78rem' }}
+              >
+                All Series
+              </button>
+              <button
+                type="button"
+                className={`nav-tab-btn ${!showRegionalLines ? 'active' : ''}`}
+                onClick={() => setShowRegionalLines(false)}
+                style={{ padding: '6px 12px', minHeight: '34px', fontSize: '0.78rem' }}
+              >
+                NZ Total Only
+              </button>
+            </div>
+            <div className="nav-tabs" role="group" aria-label="Chart Time Range Selector">
             {['3M', '6M', '1Y', '3Y', '5Y', 'All'].map((range) => (
               <button
                 key={range}
@@ -128,6 +149,7 @@ export default function Overview() {
                 {range}
               </button>
             ))}
+            </div>
           </div>
         </div>
 
@@ -148,11 +170,19 @@ export default function Overview() {
                 }} 
               />
               <Legend verticalAlign="top" height={36} />
-              <Line type="monotone" dataKey="Overall Vacancies" stroke="#4f46e5" strokeWidth={3.5} dot={timeRange === '3M' || timeRange === '6M'} name="NZ Overall Total" />
-              <Line type="monotone" dataKey="Auckland" stroke="#0284c7" strokeWidth={2} dot={false} />
-              <Line type="monotone" dataKey="Wellington" stroke="#059669" strokeWidth={2} dot={false} />
-              <Line type="monotone" dataKey="Canterbury" stroke="#d97706" strokeWidth={2} dot={false} />
-              <Line type="monotone" dataKey="Highly Skilled" stroke="#9333ea" strokeDasharray="4 4" strokeWidth={2} dot={false} />
+              <Line type="monotone" dataKey="Overall Vacancies" stroke="#4f46e5" strokeWidth={3.5} dot={timeRange === '3M' || timeRange === '6M'} name="NZ Overall Total" isAnimationActive={false} />
+              {showRegionalLines && (
+                <Line type="monotone" dataKey="Auckland" stroke="#0284c7" strokeWidth={2} dot={false} isAnimationActive={false} />
+              )}
+              {showRegionalLines && (
+                <Line type="monotone" dataKey="Wellington" stroke="#059669" strokeWidth={2} dot={false} isAnimationActive={false} />
+              )}
+              {showRegionalLines && (
+                <Line type="monotone" dataKey="Canterbury" stroke="#d97706" strokeWidth={2} dot={false} isAnimationActive={false} />
+              )}
+              {showRegionalLines && (
+                <Line type="monotone" dataKey="Highly Skilled" stroke="#9333ea" strokeDasharray="4 4" strokeWidth={2} dot={false} isAnimationActive={false} />
+              )}
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -160,7 +190,7 @@ export default function Overview() {
         {/* Data Source Attribution */}
         <div className="data-source-caption">
           <Database size={14} aria-hidden="true" />
-          <span>Data Source: MBIE Jobs Online Monthly Series (Unadjusted, Index = May 2007 baseline) • Last Updated: {lastUpdatedDate}</span>
+          <span>Data Source: MBIE Jobs Online Monthly Series (Base May 2007 = 100 • 101.8 = +1.8% vs. 2007) • Last Updated: {lastUpdatedDate}</span>
         </div>
       </section>
 
@@ -245,13 +275,48 @@ export default function Overview() {
                 <table className="custom-table" aria-label="National Income Source Breakdown Table">
                   <thead>
                     <tr>
-                      <th scope="col">Income Source Category</th>
-                      <th scope="col">Description</th>
-                      <th scope="col">Median Weekly Wage</th>
-                      <th scope="col">Hourly Rate (40 hr/wk)</th>
-                      <th scope="col">Average Weekly Wage</th>
-                      <th scope="col">Workforce / Population Count</th>
-                      <th scope="col">Interactive Graph</th>
+                      <th scope="col">
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                          Income Source Category
+                          <InfoTip text="Stats NZ income stream classification: PAYE wages/salaries, self-employment profit, government transfers, or all combined." label="Explain Income Source Category" />
+                        </div>
+                      </th>
+                      <th scope="col">
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                          Description
+                          <InfoTip text="Plain-English summary of who is included in this income category." label="Explain Description" />
+                        </div>
+                      </th>
+                      <th scope="col">
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                          Median Weekly Wage
+                          <InfoTip text="The middle weekly gross income (50th percentile) before tax—less affected by extreme top earners than the average." label="Explain Median Weekly Wage" />
+                        </div>
+                      </th>
+                      <th scope="col">
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                          Hourly Rate (40 hr/wk)
+                          <InfoTip text="Derived hourly rate assuming a standard 40-hour full-time NZ working week (Median Weekly Wage ÷ 40)." label="Explain Hourly Rate" />
+                        </div>
+                      </th>
+                      <th scope="col">
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                          Average Weekly Wage
+                          <InfoTip text="Arithmetic mean weekly gross income across all recipients in this category; typically higher than the median due to top earners." label="Explain Average Weekly Wage" />
+                        </div>
+                      </th>
+                      <th scope="col">
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                          Workforce / Population Count
+                          <InfoTip text="Estimated number of New Zealanders receiving income from this source in the Stats NZ Household Income Census." label="Explain Workforce Count" />
+                        </div>
+                      </th>
+                      <th scope="col">
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                          Interactive Graph
+                          <InfoTip text="Click any row to open its 28-year historical weekly income growth chart (1998–2025)." label="Explain Interactive Graph" />
+                        </div>
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -430,43 +495,6 @@ export default function Overview() {
           </div>
         </section>
       )}
-
-      {/* Navigation Quick Action Cards */}
-      <div className="section-grid">
-        <div 
-          className="glass-card section-card col-6" 
-          style={{ cursor: 'pointer' }} 
-          onClick={() => setActiveTab('regional')}
-          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setActiveTab('regional'); }}
-          role="button"
-          tabIndex={0}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-            <h3 className="card-title" style={{ fontSize: '1.1rem' }}>Regional & City Breakdown</h3>
-            <ArrowUpRight size={20} className="text-gradient" aria-hidden="true" />
-          </div>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: '1.5' }}>
-            Explore working-age population density, vacancies per 100k active residents, and industry breakdown across 10 NZ regions.
-          </p>
-        </div>
-
-        <div 
-          className="glass-card section-card col-6" 
-          style={{ cursor: 'pointer' }} 
-          onClick={() => setActiveTab('industry')}
-          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setActiveTab('industry'); }}
-          role="button"
-          tabIndex={0}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-            <h3 className="card-title" style={{ fontSize: '1.1rem' }}>Industry 2x2 Matrix & ANZSCO Roles</h3>
-            <ArrowUpRight size={20} className="text-gradient-cyan" aria-hidden="true" />
-          </div>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: '1.5' }}>
-            Discover Star sectors, fast-growing 4-digit ANZSCO roles, and salary benchmarks for high-career progression.
-          </p>
-        </div>
-      </div>
     </div>
   );
 }

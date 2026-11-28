@@ -4,6 +4,27 @@ All notable changes to the New Zealand Labour Market & Income Intelligence Dashb
 
 ---
 
+## [Unreleased] - 2026-11-28
+
+### ⚖️ Unified 0–100 Opportunity Score & ETL Data Preservation
+- **Persistent Regional HLFS & Rent Ratio Pipeline (`scripts/etl/income.py`, `scripts/config/regional_hlfs_unemployment.json`)**: Moved Stats NZ Q3 2026 regional unemployment rates into config so `npm run etl` and weekly GitHub Actions preserve `unemployment_rate` and `rent_to_income_pct` in `regional_summary.json`. Also derived each region's `top_key_industries` dynamically from MBIE quarterly data instead of hardcoding.
+- **Unified 0–100 Scoring (`scripts/etl/calculators.py`, `vacancies.py`, `workforce.py`, `selectors.js`)**: Replaced unnormalised scores (which previously distorted small regions like Northland to 649.8 pts vs Auckland 29.0 pts) with consistent 0–100 scoring across Regions, Sectors, City × Industry, and ANZSCO Occupations (`70+` High Opportunity, `50–69` Balanced Market, `<50` Competitive).
+- **Population-Weighted National Map Benchmark (`mapHelpers.js`)**: Weighted `avgVacanciesPer100k` by `working_age_population` (`82.7 / 100k` vs unweighted `136.1 / 100k`).
+
+### 🧭 Usability, Plain-English Transparency & Full Career Pathfinder Coverage
+- **Portal-Based `InfoTip` Explainers Across Every Table (`InfoTip.jsx`)**: Upgraded `InfoTip` to render via `ReactDOM.createPortal` with viewport clamping and high-contrast dark/light surfaces, and added `?` explainers to every table column header across `Overview.jsx`, `RegionalMatrix.jsx`, `CityIndustryTable.jsx`, `IndustryQuadrant.jsx`, and `Methodology.jsx`, plus release vintage labels on all 4 KPI cards (`KPICards.jsx`).
+- **Progressive Disclosure & Chart Rendering Fixes**: Made `CityComparisonWidget` and the Formula card collapsible by default in `RegionalMatrix.jsx`, moved city search into `CityIndustryTable.jsx`, folded `Cities Included` under `Region / Cities`, fixed `Overview.jsx` `All Series` vs `NZ Total Only` line rendering (removing fragment wrapper and disabling slow mount animation for instant toggling), fixed `IndustryQuadrantChart.jsx` selected bubble label stroke contrast, and removed duplicate bottom cards.
+- **All 10 Sectors in Career Pathfinder (`vacancies.py`, `IndustryQuadrantChart.jsx`, `CareerPathfinder.jsx`)**: Expanded `career_pathfinder_rules.json` from 4 to all 10 sectors and fixed SEEK NZ URL slugs.
+- **Fetch Resilience (`DataContext.jsx`)**: Added `.ok` status guards for all core JSON dataset fetches.
+
+### 📱 Mobile, iPad & Older-Device Responsiveness (`src/index.css`)
+- Eliminated `375×667` horizontal overflow on Regional & Income (`width: 100%; max-width: 100%; min-width: 0;` across flex/grid containers), added `44px` touch targets, `16px` mobile inputs to prevent iOS Safari auto-zoom, `background-attachment: scroll` on tablets/phones, solid fallbacks when `backdrop-filter` is unsupported, and crisp Dark Mode `.btn-outline` contrast.
+
+### 🧪 Verification
+- **17/17 JavaScript unit tests** (`npm run test:js`), **31/31 Python unit tests** (`scripts/tests`), `vite build`, and live browser QA across `1280×800`, `768×1024`, and `375×667` all passed with zero console errors.
+
+---
+
 ## [Unreleased] - 2026-11-19
 
 ### 🗺️ Interactive 2D New Zealand Regional Choropleth Map & Detail Navigator
